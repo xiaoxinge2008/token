@@ -656,6 +656,11 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.22; letter-spacing: -0.015em; font-we
 .cta-card > p { position: relative; margin: 0 auto 30px; max-width: 36em; color: var(--text-2); font-size: 15.5px; }
 .cta-actions { position: relative; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .cta-fine { position: relative; margin: 26px 0 0; font-size: 12.5px; color: var(--dim); }
+.cta-fine a {
+  color: var(--text-2); text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.28); transition: color 0.18s, text-decoration-color 0.18s;
+}
+.cta-fine a:hover { color: #fff; text-decoration-color: rgba(255, 255, 255, 0.7); }
 
 /* ---------------- Footer ---------------- */
 .footer { border-top: 1px solid var(--line-soft); background: var(--ink-850); padding: 56px 0 34px; }
