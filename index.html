@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>聚流 TokenFlow · 大模型 Token 聚合分发平台</title>
+<meta name="description" content="聚流 TokenFlow 统一接入 Claude、GPT、Gemini 与智谱 GLM、Kimi、MiniMax、阶跃星辰、百川、零一万物等国产大模型，提供统一 API、智能路由、用量计量与成本管理。" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C5CFC'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M9 21c4-9 10-9 14 0' stroke='%23070A12' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<!-- 顶部公告 -->
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <p><span class="dot"></span>GLM-4.6 与 Claude Opus 4.5 已上线 · 新用户注册即赠 500 万 Token</p>
+    <a href="#pricing">领取额度 <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+<!-- 导航 -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="聚流 TokenFlow 首页">
+      <svg viewBox="0 0 32 32" class="brand-mark" aria-hidden="true">
+        <defs>
+          <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7C5CFC" /><stop offset="1" stop-color="#22D3EE" />
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#bg1)" />
+        <path d="M9 21c4-9 10-9 14 0" stroke="#070A12" stroke-width="2.6" fill="none" stroke-linecap="round" />
+      </svg>
+      <span class="brand-text">聚流<em>TokenFlow</em></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#models">模型矩阵</a>
+      <a href="#platform">平台架构</a>
+      <a href="#features">核心能力</a>
+      <a href="#capacity">服务容量</a>
+      <a href="#dev">接入方式</a>
+      <a href="#pricing">价格</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="#dev">控制台登录</a>
+      <a class="btn btn-primary" href="#cta">免费接入</a>
+    </div>
+
+    <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="grid-lines"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+  </div>
+
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow" data-reveal>
+        <span class="pulse"></span>大模型 Token 聚合分发平台
+      </p>
+      <h1 data-reveal>
+        一个 API，<br />
+        接完<span class="grad">国内六小虎</span><br />与<span class="grad">全球三大模型</span>
+      </h1>
+      <p class="lede" data-reveal>
+        把多供应商的协议、计费与稳定性差异收进一个网关。统一密钥、<span class="nw">统一路由</span>、<span class="nw">统一计量</span>，
+        让企业从“试过 AI”走到“规模化运行 AI”。
+      </p>
+
+      <div class="hero-actions" data-reveal>
+        <a class="btn btn-primary btn-lg" href="#cta">免费获取 API Key</a>
+        <a class="btn btn-outline btn-lg" href="#models">查看支持模型</a>
+      </div>
+
+      <ul class="hero-facts" data-reveal>
+        <li><b>200+</b><span>已上架模型</span></li>
+        <li><b>8 亿</b><span>峰值 TPM</span></li>
+        <li><b>99.95%</b><span>服务可用性</span></li>
+        <li><b>38ms</b><span>首 Token 时延</span></li>
+      </ul>
+    </div>
+
+    <div class="hero-code" data-reveal>
+      <div class="code-card">
+        <div class="code-head">
+          <div class="code-dots"><i></i><i></i><i></i></div>
+          <span class="code-file">POST /v1/chat/completions</span>
+          <button class="copy-btn" data-copy>复制</button>
+        </div>
+        <pre class="code-body" id="heroCode"><code></code></pre>
+        <div class="code-foot">
+          <span class="code-foot-label">切换模型：</span>
+          <div class="model-chips" id="heroModels"></div>
+        </div>
+      </div>
+      <div class="code-note">
+        <span class="tag-mini">OpenAI 兼容</span>
+        只改 <code>base_url</code>，现有 SDK 与代码无需重写。
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="logo-strip" data-reveal>
+      <span class="logo-strip-label">已对接</span>
+      <div class="logo-track" id="logoTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 模型矩阵 -->
+<section class="section" id="models">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">MODEL MATRIX</p>
+      <h2>国内外主流模型，一个清单管完</h2>
+      <p class="sec-sub">
+        国际三大模型（Claude、GPT、Gemini）覆盖知识处理与复杂推理；国产六小虎（智谱、Kimi、MiniMax、阶跃星辰、百川、零一万物）
+        覆盖中文语境、成本与时延场景；同一套协议调用，同一份账单结算。
+      </p>
+    </div>
+
+    <div class="matrix-toolbar" data-reveal>
+      <div class="tabs" id="modelTabs" role="tablist">
+        <button class="tab is-active" data-filter="all" role="tab" aria-selected="true">全部 <span id="cntAll">16</span></button>
+        <button class="tab" data-filter="intl" role="tab" aria-selected="false">国际模型 <span>3</span></button>
+        <button class="tab" data-filter="tiger" role="tab" aria-selected="false">国产六小虎 <span>6</span></button>
+        <button class="tab" data-filter="cn" role="tab" aria-selected="false">国产其他 <span>7</span></button>
+      </div>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input type="search" id="modelSearch" placeholder="搜索模型，如 kimi、claude、deepseek" aria-label="搜索模型" />
+      </label>
+    </div>
+
+    <div class="model-grid" id="modelGrid"></div>
+    <p class="foot-note">
+      价格与容量为平台公开示例口径，用于说明计费方式；实际单价以控制台实时报价与合同为准。各指标独立统计、不叠加。
+    </p>
+  </div>
+</section>
+
+<!-- 平台架构 -->
+<section class="section section-alt" id="platform">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">PLATFORM</p>
+      <h2>把“接入”与“运行”拆开的两层</h2>
+      <p class="sec-sub">
+        业务系统只需要面向统一网关；供应商差异、渠道状态与容量调度，都收敛在网关内部处理。
+      </p>
+    </div>
+
+    <div class="arch" data-reveal>
+      <div class="arch-row">
+        <span class="arch-label">调用方</span>
+        <div class="arch-boxes">
+          <span class="arch-box">研发与办公</span>
+          <span class="arch-box">客服与业务系统</span>
+          <span class="arch-box">内容生产</span>
+          <span class="arch-box">批量数据生成</span>
+          <span class="arch-box">Agent 应用</span>
+        </div>
+      </div>
+
+      <div class="arch-arrow" aria-hidden="true"><span>统一协议 · SSE 流式</span></div>
+
+      <div class="arch-gateway">
+        <div class="arch-gateway-head">
+          <div class="arch-gateway-title">
+            <span class="gw-dot"></span>聚流网关 <em>TokenFlow Gateway</em>
+          </div>
+          <span class="arch-badge">多活 · 自动故障切换</span>
+        </div>
+        <div class="arch-gateway-grid">
+          <div class="gw-item"><b>身份鉴权</b><span>项目级 API Key</span></div>
+          <div class="gw-item"><b>模型路由</b><span>优先级 · 权重 · 兜底</span></div>
+          <div class="gw-item"><b>限流调度</b><span>RPM / TPM / 并发</span></div>
+          <div class="gw-item"><b>结果缓存</b><span>语义缓存 · 命中降费</span></div>
+          <div class="gw-item"><b>用量计量</b><span>输入 · 输出 · 缓存</span></div>
+          <div class="gw-item"><b>全链路追踪</b><span>请求 ID · 时延 · 错误</span></div>
+        </div>
+      </div>
+
+      <div class="arch-arrow" aria-hidden="true"><span>渠道调度</span></div>
+
+      <div class="arch-row">
+        <span class="arch-label">供应渠道</span>
+        <div class="arch-boxes">
+          <span class="arch-box">模型官方 API</span>
+          <span class="arch-box">第三方算力渠道</span>
+          <span class="arch-box">专有云 / 私有化</span>
+          <span class="arch-box">自建推理集群</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="arch-points">
+      <div class="point" data-reveal>
+        <span class="point-num">01</span>
+        <h3>一个入口，降低集成复杂度</h3>
+        <p>把不同厂商的路径、参数、错误码与计费口径统一为 OpenAI 兼容协议，减少为每家模型单独适配的成本。</p>
+      </div>
+      <div class="point" data-reveal>
+        <span class="point-num">02</span>
+        <h3>按策略分配流量</h3>
+        <p>结合渠道优先级、权重、容量限制与健康状态选择供应资源；某个渠道限流或超时，可在配置范围内切换到其他可用渠道。</p>
+      </div>
+      <div class="point" data-reveal>
+        <span class="point-num">03</span>
+        <h3>让花费与状态可追踪</h3>
+        <p>按模型实际返回的 Usage 区分输入、输出与缓存 Token，分别维护渠道成本与客户计费规则，支持按项目核算。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 核心能力 -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">CAPABILITIES</p>
+      <h2>为持续运行设计的六项能力</h2>
+      <p class="sec-sub">调用成功只是最低要求。稳定性、成本与责任边界，才决定这套能力能不能留在生产环境里。</p>
+    </div>
+
+    <div class="feat-grid">
+      <article class="feat" data-reveal>
+        <div class="feat-ico">
+          <svg viewBox="0 0 24 24"><path d="M8 7 4 12l4 5M16 7l4 5-4 5M13 5l-2 14"/></svg>
+        </div>
+        <h3>OpenAI 协议兼容</h3>
+        <p>Chat Completions、Embeddings、图片与语音接口保持一致的请求结构，切换模型只改 <code>model</code> 字段。</p>
+      </article>
+
+      <article class="feat" data-reveal>
+        <div class="feat-ico">
+          <svg viewBox="0 0 24 24"><path d="M4 7h6l3 5 3-5h4M4 17h6l3-5"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/></svg>
+        </div>
+        <h3>智能路由与故障切换</h3>
+        <p>识别限流、超时与服务错误，按优先级与健康状态自动重试或切换渠道，并记录每一次切换的原因。</p>
+      </article>
+
+      <article class="feat" data-reveal>
+        <div class="feat-ico">
+          <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg>
+        </div>
+        <h3>用量与成本核算</h3>
+        <p>输入、输出、缓存三类 Token 分项计量，支持按模型、项目、成员与渠道维度出账，可导出明细对账。</p>
+      </article>
+
+      <article class="feat" data-reveal>
+        <div class="feat-ico">
+          <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg>
+        </div>
+        <h3>密钥、额度与权限</h3>
+        <p>子账号与项目分层授权，单个 Key 可绑定可用模型、每日额度与速率上限，泄露可即时吊销与轮换。</p>
+      </article>
+
+      <article class="feat" data-reveal>
+        <div class="feat-ico">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+        </div>
+        <h3>全链路可观测</h3>
+        <p>记录请求状态、首 Token 时延、生成速度与错误分布；异常渠道自动进入冷却，恢复后渐进回切流量。</p>
+      </article>
+
+      <article class="feat" data-reveal>
+        <div class="feat-ico">
+          <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3>数据边界与合规</h3>
+        <p>支持国内节点落地、日志脱敏与不落盘选项；私有化部署可将推理与数据完全留在企业内网。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 容量 -->
+<section class="section section-alt" id="capacity">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">SCALE</p>
+      <h2>规模化供给，已有验证基础</h2>
+      <p class="sec-sub">
+        通过多供应商资源编排与动态调度，支撑高吞吐调用与批量生成任务。以下容量为各模型独立口径，非同时叠加后的平台总量。
+      </p>
+    </div>
+
+    <div class="cap-grid">
+      <div class="cap" data-reveal><b data-count="8" data-suffix=" 亿">0 亿</b><span>Seed 系列峰值 TPM</span></div>
+      <div class="cap" data-reveal><b data-count="4000" data-suffix=" 万">0 万</b><span>Gemini 单系列日请求</span></div>
+      <div class="cap" data-reveal><b data-count="50" data-suffix=" 万">0 万</b><span>峰值 RPM（单渠道）</span></div>
+      <div class="cap" data-reveal><b data-count="3000" data-suffix="">0</b><span>视频任务完成 / 分</span></div>
+    </div>
+
+    <div class="bars" data-reveal>
+      <div class="bars-head">
+        <span>代表模型 Token 吞吐（TPM，独立口径）</span>
+        <span class="bars-unit">单位：亿 Token / 分钟</span>
+      </div>
+      <div class="bar-row"><span class="bar-name">Seed 2.1</span><div class="bar-track"><i style="--w:100%"></i></div><span class="bar-val">8.0</span></div>
+      <div class="bar-row"><span class="bar-name">Seed 2.0</span><div class="bar-track"><i style="--w:75%"></i></div><span class="bar-val">6.0</span></div>
+      <div class="bar-row"><span class="bar-name">DeepSeek V4.1</span><div class="bar-track"><i style="--w:62%"></i></div><span class="bar-val">5.0</span></div>
+      <div class="bar-row"><span class="bar-name">Gemini 2.5 Pro</span><div class="bar-track"><i style="--w:50%"></i></div><span class="bar-val">4.0</span></div>
+      <div class="bar-row"><span class="bar-name">GPT-5.1</span><div class="bar-track"><i style="--w:38%"></i></div><span class="bar-val">3.0</span></div>
+      <div class="bar-row"><span class="bar-name">Claude Sonnet 4.5</span><div class="bar-track"><i style="--w:25%"></i></div><span class="bar-val">2.0</span></div>
+      <div class="bar-row"><span class="bar-name">Kimi K2 Thinking</span><div class="bar-track"><i style="--w:19%"></i></div><span class="bar-val">1.5</span></div>
+    </div>
+    <p class="foot-note">容量指标源于平台与服务方的联合验证，未做独立审计；实际可用量受区域、版本、时段与任务类型影响，以约定口径的运行记录与压测报告确认为准。</p>
+  </div>
+</section>
+
+<!-- 接入 -->
+<section class="section" id="dev">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">GET STARTED</p>
+      <h2>三步接入，今天的代码明天就能跑</h2>
+      <p class="sec-sub">保留现有 SDK，只替换域名与密钥。切换模型不需要改调用逻辑。</p>
+    </div>
+
+    <div class="steps">
+      <div class="step" data-reveal><span class="step-n">1</span><h3>注册并创建密钥</h3><p>在控制台新建项目，生成项目级 API Key，设置可用模型与额度上限。</p></div>
+      <div class="step" data-reveal><span class="step-n">2</span><h3>替换 base_url</h3><p>把请求地址指向 <code>https://api.tokenflow.cn/v1</code>，其余参数保持不变。</p></div>
+      <div class="step" data-reveal><span class="step-n">3</span><h3>按任务选模型</h3><p>为不同业务配置模型清单与兜底策略，在控制台观察用量、时延与成本。</p></div>
+    </div>
+
+    <div class="dev-panel" data-reveal>
+      <div class="dev-tabs" role="tablist">
+        <button class="dev-tab is-active" data-lang="python" role="tab" aria-selected="true">Python</button>
+        <button class="dev-tab" data-lang="node" role="tab" aria-selected="false">Node.js</button>
+        <button class="dev-tab" data-lang="curl" role="tab" aria-selected="false">cURL</button>
+        <button class="dev-tab" data-lang="stream" role="tab" aria-selected="false">流式输出</button>
+        <button class="copy-btn dev-copy" data-copy>复制</button>
+      </div>
+      <pre class="code-body dev-body" id="devCode"><code></code></pre>
+    </div>
+
+    <div class="dev-aside">
+      <div class="mini-card">
+        <h4>模型命名规则</h4>
+        <p>统一为 <code>厂商-系列-版本</code>，如 <code>claude-sonnet-4-5</code>、<code>glm-4.6</code>、<code>kimi-k2</code>。别名映射支持私有命名。</p>
+      </div>
+      <div class="mini-card">
+        <h4>兼容与迁移</h4>
+        <p>支持 OpenAI、Anthropic 两种请求体格式；LangChain、LlamaIndex、Dify、n8n 可直接指向本平台。</p>
+      </div>
+      <div class="mini-card">
+        <h4>失败处理约定</h4>
+        <p>返回统一错误码与可重试标记，网关侧自动重试次数可配置，重试产生的用量单独统计。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 价格 -->
+<section class="section section-alt" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">PRICING</p>
+      <h2>按 Token 结算，用量越大单价越低</h2>
+      <p class="sec-sub">没有强制预充值门槛。验证阶段按量付费，稳定运行后再谈包量与专属通道。</p>
+    </div>
+
+    <div class="price-grid">
+      <article class="price" data-reveal>
+        <h3>按量付费</h3>
+        <p class="price-for">适合验证期与轻量业务</p>
+        <div class="price-num"><b>¥0</b><span>/ 月起</span></div>
+        <p class="price-note">按模型实际 Usage 结算，无最低消费</p>
+        <ul>
+          <li>全部公开模型可用</li>
+          <li>OpenAI 兼容接口</li>
+          <li>每日额度与速率限制</li>
+          <li>控制台用量明细</li>
+          <li>社区支持</li>
+        </ul>
+        <a class="btn btn-outline btn-block" href="#cta">开始使用</a>
+      </article>
+
+      <article class="price price-hot" data-reveal>
+        <span class="price-badge">推荐</span>
+        <h3>企业包量</h3>
+        <p class="price-for">适合生产环境与批量任务</p>
+        <div class="price-num"><b>¥2,980</b><span>/ 月起</span></div>
+        <p class="price-note">含 2 亿 Token 额度池，超出部分 95 折</p>
+        <ul>
+          <li>包含按量付费全部能力</li>
+          <li>专属通道与更高并发配额</li>
+          <li>多渠道兜底与故障切换</li>
+          <li>子账号、项目级对账</li>
+          <li>99.95% 可用性 SLA</li>
+          <li>工作日 4 小时响应</li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="#cta">联系销售</a>
+      </article>
+
+      <article class="price" data-reveal>
+        <h3>专有云 / 私有化</h3>
+        <p class="price-for">适合数据敏感与定制需求</p>
+        <div class="price-num"><b>定制</b></div>
+        <p class="price-note">按容量、渠道与部署范围报价</p>
+        <ul>
+          <li>VPC 内网接入与独立实例</li>
+          <li>专属并发与保底容量</li>
+          <li>指定模型版本与区域落地</li>
+          <li>模型微调与蒸馏交付</li>
+          <li>联合压测与验收报告</li>
+          <li>专属技术负责人</li>
+        </ul>
+        <a class="btn btn-outline btn-block" href="#cta">预约沟通</a>
+      </article>
+    </div>
+
+    <div class="discount" data-reveal>
+      <div class="discount-head">
+        <h3>用量阶梯</h3>
+        <p>同一自然月内累计消耗越高，结算折扣越低；折扣按整月统一回溯计算。</p>
+      </div>
+      <div class="discount-table">
+        <div class="d-row d-head"><span>月消耗 Token</span><span>折扣</span><span>说明</span></div>
+        <div class="d-row"><span>0 – 2 亿</span><span>标准价</span><span>按量结算</span></div>
+        <div class="d-row"><span>2 亿 – 10 亿</span><span>95 折</span><span>自动生效</span></div>
+        <div class="d-row"><span>10 亿 – 50 亿</span><span>9 折</span><span>含专属通道</span></div>
+        <div class="d-row"><span>50 亿以上</span><span>单独议价</span><span>含保底容量</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 场景 -->
+<section class="section" id="scenes">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">USE CASES</p>
+      <h2>从明确的任务开始</h2>
+      <p class="sec-sub">围绕可验证的任务组织服务，先定验收指标，再定模型与容量。</p>
+    </div>
+
+    <div class="scene-grid">
+      <article class="scene" data-reveal>
+        <span class="scene-tag">研发与知识工作</span>
+        <h3>代码辅助与文档问答</h3>
+        <p>用 Claude 与 GPT 承担长上下文推理，用 DeepSeek、Qwen-Coder 承接高频补全，按任务分流控成本。</p>
+        <p class="scene-metric">验收：任务通过率 · 事实一致性 · 响应时延</p>
+      </article>
+      <article class="scene" data-reveal>
+        <span class="scene-tag">业务流程与客服</span>
+        <h3>信息提取与客服辅助</h3>
+        <p>GLM、Kimi 承担中文结构化抽取与长文档理解，失败请求自动兜底到备用模型，避免业务中断。</p>
+        <p class="scene-metric">验收：字段准确率 · 完成率 · 转人工比例</p>
+      </article>
+      <article class="scene" data-reveal>
+        <span class="scene-tag">营销与多模态</span>
+        <h3>图文与视频批量生产</h3>
+        <p>接入 Seedream、Seedance、可灵与 MiniMax 语音，统一管理任务提交速率、运行并发与成片交付。</p>
+        <p class="scene-metric">验收：可用素材率 · 生成耗时 · 单位合格素材成本</p>
+      </article>
+      <article class="scene" data-reveal>
+        <span class="scene-tag">数据与模型研发</span>
+        <h3>合成数据与定制训练</h3>
+        <p>用大模型编排提示词与样本模板，生成领域指令数据，再衔接微调、蒸馏与独立评测。</p>
+        <p class="scene-metric">验收：样本合格率 · 覆盖度 · 独立评测效果</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-alt" id="faq">
+  <div class="wrap wrap-narrow">
+    <div class="sec-head">
+      <p class="sec-kicker">FAQ</p>
+      <h2>常见问题</h2>
+    </div>
+
+    <div class="faq">
+      <details class="faq-item" open>
+        <summary>接入后原有 OpenAI 代码需要改多少？</summary>
+        <div class="faq-body"><p>只需修改 <code>base_url</code> 与 API Key 两个字段。请求体、流式返回格式、错误结构保持兼容；如果使用 Anthropic 原生格式，也可直接指向 <code>/v1/messages</code>。</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>平台的模型是官方直连吗？</summary>
+        <div class="faq-body"><p>平台由官方 API、第三方合规渠道与自建推理服务共同构成，具体某个模型走哪类渠道以控制台的渠道标注为准。可用性、区域与版本以接入方案确认。</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>如何计费？失败请求算钱吗？</summary>
+        <div class="faq-body"><p>按模型实际返回的 Usage 计费，区分输入、输出与缓存三类 Token。未产生 Token 的失败请求不计费；网关自动重试产生的成功调用按实际用量计费，并在账单中单独标记。</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>数据会被留存或用于训练吗？</summary>
+        <div class="faq-body"><p>默认不留存请求与响应正文，仅记录用于计量与排障的元数据（耗时、Token 数、状态码）。可开启日志脱敏与关闭内容落盘；私有化部署时数据不离开企业内网。</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>能保证多高的可用性？</summary>
+        <div class="faq-body"><p>企业包量与专有云方案提供 99.95% 的月度可用性约定，并以双方确认的统计口径（如网关侧 5xx 比例）核算。架构具备故障切换能力，但不等同于无中断保证。</p></div>
+      </details>
+      <details class="faq-item">
+        <summary>可以只采购某个模型的高并发配额吗？</summary>
+        <div class="faq-body"><p>可以。支持按模型、按区域单独约定保底容量与峰值并发，通常需要提前评估峰值窗口并做联合压测，交付时会在服务协议中写明容量范围。</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="wrap">
+    <div class="cta-card" data-reveal>
+      <div class="cta-glow" aria-hidden="true"></div>
+      <h2>先用 500 万 Token 跑通一个真实任务</h2>
+      <p>注册即赠额度，不需要信用卡。跑通之后再决定买多少容量。</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn-lg" href="#cta">创建 API Key</a>
+        <a class="btn btn-outline btn-lg" href="#models">预约方案沟通</a>
+      </div>
+      <p class="cta-fine">商务合作：bd@tokenflow.cn · 技术支持：工作日 9:30 – 19:00</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" class="brand-mark" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="url(#bg1)" />
+            <path d="M9 21c4-9 10-9 14 0" stroke="#070A12" stroke-width="2.6" fill="none" stroke-linecap="round" />
+          </svg>
+          <span class="brand-text">聚流<em>TokenFlow</em></span>
+        </div>
+        <p>大模型 Token 聚合分发平台。把多供应商的协议、计费与稳定性差异，收敛成一个可管理的调用入口。</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>产品</h4>
+          <a href="#models">模型矩阵</a>
+          <a href="#platform">平台架构</a>
+          <a href="#features">核心能力</a>
+          <a href="#pricing">价格方案</a>
+        </div>
+        <div class="footer-col">
+          <h4>开发者</h4>
+          <a href="#dev">快速开始</a>
+          <a href="#dev">API 文档</a>
+          <a href="#capacity">容量说明</a>
+          <a href="#faq">常见问题</a>
+        </div>
+        <div class="footer-col">
+          <h4>公司</h4>
+          <a href="#scenes">应用场景</a>
+          <a href="#cta">商务合作</a>
+          <a href="#cta">加入我们</a>
+          <a href="#cta">联系销售</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 聚流 TokenFlow · 本站为演示站点，品牌、价格与容量数据仅用于展示。</p>
+      <p class="footer-legal">模型名称与商标归各自权利人所有，本站与上述厂商不存在隶属或代理关系。</p>
+    </div>
+  </div>
+</footer>
+
+<!-- 模型详情弹窗 -->
+<dialog class="modal" id="modal" aria-labelledby="modalTitle">
+  <div class="modal-in">
+    <button class="modal-close" id="modalClose" aria-label="关闭">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
