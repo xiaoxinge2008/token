@@ -13,7 +13,7 @@
 <!-- 顶部公告 -->
 <div class="topbar">
   <div class="wrap topbar-in">
-    <p><span class="dot"></span>GLM-4.6 与 Claude Opus 4.5 已上线 · 新用户注册即赠 500 万 Token</p>
+    <p><span class="dot"></span>GPT-6.2 Astra / Sol 与 Claude Fable 5.2 已上线 · 新用户注册即赠 500 万 Token</p>
     <a href="#pricing">领取额度 <span aria-hidden="true">→</span></a>
   </div>
 </div>
@@ -127,8 +127,8 @@
       <p class="sec-kicker">MODEL MATRIX</p>
       <h2>国内外主流模型，一个清单管完</h2>
       <p class="sec-sub">
-        国际三大模型（Claude、GPT、Gemini）覆盖知识处理与复杂推理；国产六小龙（智谱、Kimi、MiniMax、阶跃星辰、百川、零一万物）
-        覆盖中文语境、成本与时延场景；同一套协议调用，同一份账单结算。
+        国际三大模型与国产六小龙均已更新至 2026 年 12 月的在售旗舰版本；国际模型以 USD、国产模型以 CNY 报价，
+        均为每百万 Token 官方单价。同一套协议调用，同一份账单结算。
       </p>
     </div>
 
@@ -147,7 +147,9 @@
 
     <div class="model-grid" id="modelGrid"></div>
     <p class="foot-note">
-      价格与容量为平台公开示例口径，用于说明计费方式；实际单价以控制台实时报价与合同为准。各指标独立统计、不叠加。
+      价格口径：取自各厂商官方公开价目页（更新于 2026 年 12 月），国际模型为 USD、国产模型为 CNY，均按每百万 Token 计；
+      含峰谷或阶梯定价的取标价 / 高峰价（如 DeepSeek、文心空闲时段约为标价五折，混元、星火活动期另有折扣）。
+      另：原「六小虎」中的零一万物已于 2026 年 9 月停止公开 API 服务，故以文心（ERNIE）补位，实际单价以控制台实时报价为准。
     </p>
   </div>
 </section>
@@ -311,13 +313,13 @@
         <span>代表模型 Token 吞吐（TPM，独立口径）</span>
         <span class="bars-unit">单位：亿 Token / 分钟</span>
       </div>
-      <div class="bar-row"><span class="bar-name">Seed 2.1</span><div class="bar-track"><i style="--w:100%"></i></div><span class="bar-val">8.0</span></div>
-      <div class="bar-row"><span class="bar-name">Seed 2.0</span><div class="bar-track"><i style="--w:75%"></i></div><span class="bar-val">6.0</span></div>
-      <div class="bar-row"><span class="bar-name">DeepSeek V4.1</span><div class="bar-track"><i style="--w:62%"></i></div><span class="bar-val">5.0</span></div>
-      <div class="bar-row"><span class="bar-name">Gemini 2.5 Pro</span><div class="bar-track"><i style="--w:50%"></i></div><span class="bar-val">4.0</span></div>
-      <div class="bar-row"><span class="bar-name">GPT-5.1</span><div class="bar-track"><i style="--w:38%"></i></div><span class="bar-val">3.0</span></div>
-      <div class="bar-row"><span class="bar-name">Claude Sonnet 4.5</span><div class="bar-track"><i style="--w:25%"></i></div><span class="bar-val">2.0</span></div>
-      <div class="bar-row"><span class="bar-name">Kimi K2 Thinking</span><div class="bar-track"><i style="--w:19%"></i></div><span class="bar-val">1.5</span></div>
+      <div class="bar-row"><span class="bar-name">Seed Evolving</span><div class="bar-track"><i style="--w:100%"></i></div><span class="bar-val">8.0</span></div>
+      <div class="bar-row"><span class="bar-name">DeepSeek V4.1 Flash</span><div class="bar-track"><i style="--w:62%"></i></div><span class="bar-val">5.0</span></div>
+      <div class="bar-row"><span class="bar-name">Gemini 4</span><div class="bar-track"><i style="--w:50%"></i></div><span class="bar-val">4.0</span></div>
+      <div class="bar-row"><span class="bar-name">GPT-6.2</span><div class="bar-track"><i style="--w:38%"></i></div><span class="bar-val">3.0</span></div>
+      <div class="bar-row"><span class="bar-name">GLM-5.4</span><div class="bar-track"><i style="--w:31%"></i></div><span class="bar-val">2.5</span></div>
+      <div class="bar-row"><span class="bar-name">Claude Sonnet 5.5</span><div class="bar-track"><i style="--w:25%"></i></div><span class="bar-val">2.0</span></div>
+      <div class="bar-row"><span class="bar-name">MiniMax M4</span><div class="bar-track"><i style="--w:19%"></i></div><span class="bar-val">1.5</span></div>
     </div>
     <p class="foot-note">容量指标源于平台与服务方的联合验证，未做独立审计；实际可用量受区域、版本、时段与任务类型影响，以约定口径的运行记录与压测报告确认为准。</p>
   </div>
@@ -352,7 +354,7 @@
     <div class="dev-aside">
       <div class="mini-card">
         <h4>模型命名规则</h4>
-        <p>统一为 <code>厂商-系列-版本</code>，如 <code>claude-sonnet-4-5</code>、<code>glm-4.6</code>、<code>kimi-k2</code>。别名映射支持私有命名。</p>
+        <p>统一为 <code>厂商-系列-版本</code>，如 <code>claude-sonnet-5-5</code>、<code>glm-5.4</code>、<code>kimi-k3.1-pro</code>。别名映射支持私有命名。</p>
       </div>
       <div class="mini-card">
         <h4>兼容与迁移</h4>
@@ -454,7 +456,7 @@
       <article class="scene" data-reveal>
         <span class="scene-tag">研发与知识工作</span>
         <h3>代码辅助与文档问答</h3>
-        <p>用 Claude 与 GPT 承担长上下文推理，用 DeepSeek、Qwen-Coder 承接高频补全，按任务分流控成本。</p>
+        <p>用 Claude 与 GPT 承担长上下文推理，用 DeepSeek、Qwen 承接高频补全，按任务分流控成本。</p>
         <p class="scene-metric">验收：任务通过率 · 事实一致性 · 响应时延</p>
       </article>
       <article class="scene" data-reveal>
@@ -466,7 +468,7 @@
       <article class="scene" data-reveal>
         <span class="scene-tag">营销与多模态</span>
         <h3>图文与视频批量生产</h3>
-        <p>接入 Seedream、Seedance、可灵与 MiniMax 语音，统一管理任务提交速率、运行并发与成片交付。</p>
+        <p>接入 Seedream、Seedance、混元 3D 与 MiniMax 语音，统一管理任务提交速率、运行并发与成片交付。</p>
         <p class="scene-metric">验收：可用素材率 · 生成耗时 · 单位合格素材成本</p>
       </article>
       <article class="scene" data-reveal>
