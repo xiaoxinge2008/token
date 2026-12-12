@@ -87,11 +87,11 @@
       daily: "4,000 万 / 日"
     },
 
-    /* ---------------- 国产六小虎 ---------------- */
+    /* ---------------- 国产六小龙 ---------------- */
     {
       id: "glm",
       name: "智谱 GLM",
-      org: "智谱 AI · 国产六小虎",
+      org: "智谱 AI · 国产六小龙",
       group: "tiger",
       mark: "GLM",
       c1: "#1e6fff",
@@ -117,7 +117,7 @@
     {
       id: "kimi",
       name: "Kimi",
-      org: "月之暗面 Moonshot · 国产六小虎",
+      org: "月之暗面 Moonshot · 国产六小龙",
       group: "tiger",
       mark: "Ki",
       c1: "#6d3ff5",
@@ -143,7 +143,7 @@
     {
       id: "minimax",
       name: "MiniMax",
-      org: "MiniMax · 国产六小虎",
+      org: "MiniMax · 国产六小龙",
       group: "tiger",
       mark: "Mm",
       c1: "#ff5c38",
@@ -169,7 +169,7 @@
     {
       id: "stepfun",
       name: "阶跃星辰 StepFun",
-      org: "阶跃星辰 · 国产六小虎",
+      org: "阶跃星辰 · 国产六小龙",
       group: "tiger",
       mark: "St",
       c1: "#2f6bff",
@@ -195,7 +195,7 @@
     {
       id: "baichuan",
       name: "百川智能 Baichuan",
-      org: "百川智能 · 国产六小虎",
+      org: "百川智能 · 国产六小龙",
       group: "tiger",
       mark: "Bc",
       c1: "#0ea5e9",
@@ -220,7 +220,7 @@
     {
       id: "yi",
       name: "零一万物 Yi",
-      org: "零一万物 01.AI · 国产六小虎",
+      org: "零一万物 01.AI · 国产六小龙",
       group: "tiger",
       mark: "Yi",
       c1: "#6366f1",
