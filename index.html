@@ -325,6 +325,54 @@
   </div>
 </section>
 
+<!-- 峰谷调度 -->
+<section class="section" id="offpeak">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="sec-kicker">OFF-PEAK SCHEDULING</p>
+      <h2>同一份 Token，挪到夜间就便宜一半</h2>
+      <p class="sec-sub">
+        DeepSeek 与文心按北京时间分峰谷计价，空闲时段单价是高峰的 50%。把可延迟的批量任务（数据生产、内容审核、离线评测）
+        排到空闲时段，是不改代码就能拿到的降本。
+      </p>
+    </div>
+
+    <div class="peak-panel" data-reveal>
+      <div class="peak-col">
+        <div class="peak-tabs" id="peakTabs" role="tablist"></div>
+        <div class="peak-heat-wrap">
+          <div class="heat-hours" id="heatHours"></div>
+          <div class="peak-heat" id="peakHeat"></div>
+        </div>
+        <div class="peak-legend">
+          <span><i class="lg-peak"></i>高峰时段</span>
+          <span><i class="lg-off"></i>空闲时段 · 标价 50%</span>
+        </div>
+        <p class="peak-rule" id="peakRule"></p>
+      </div>
+
+      <div class="calc-col">
+        <h3 class="calc-title">调度能省多少</h3>
+        <div class="calc-row"><label for="volSlider">每日调用量</label><output id="volOut">1.0 亿 tokens</output></div>
+        <input type="range" id="volSlider" min="0.1" max="20" step="0.1" value="1" aria-label="每日调用量（亿 tokens）" />
+        <div class="calc-row"><label for="shiftSlider">可延迟到空闲时段的比例</label><output id="shiftOut">60%</output></div>
+        <input type="range" id="shiftSlider" min="0" max="100" step="5" value="60" aria-label="可延迟比例" />
+
+        <dl class="calc-out">
+          <div><dt>全部放在高峰（月）</dt><dd id="costPeak">—</dd></div>
+          <div><dt>按比例调度后（月）</dt><dd id="costMix">—</dd></div>
+          <div class="calc-save"><dt>每月节省</dt><dd id="costSave">—</dd></div>
+        </dl>
+
+        <p class="calc-note">
+          按 30 天、输入 : 输出 = 3 : 1 估算，只计推理费用，不含缓存命中、Batch 折扣与限时活动价。
+          滑动上方模型可切换计价规则。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 接入 -->
 <section class="section" id="dev">
   <div class="wrap">

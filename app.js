@@ -640,6 +640,132 @@
   }
 
   /* ---------------------------------------------------------
+     5.5 峰谷调度
+     --------------------------------------------------------- */
+  var OFFPEAK = [
+    {
+      id: "deepseek-flash",
+      name: "DeepSeek V4.1-Flash",
+      inPeak: 2,
+      inOff: 1,
+      outPeak: 8,
+      outOff: 4,
+      rule: "工作日 9:00–12:00、14:00–18:00 为高峰（北京时间）；其余时段、周末与中国法定节假日全天按空闲计费。",
+      peak: function (d, h) { return d < 5 && ((h >= 9 && h < 12) || (h >= 14 && h < 18)); }
+    },
+    {
+      id: "deepseek-v4-pro",
+      name: "DeepSeek V4-Pro",
+      inPeak: 9,
+      inOff: 4.5,
+      outPeak: 27,
+      outOff: 13.5,
+      rule: "与 V4.1-Flash 共用峰谷规则，空闲时段单价为高峰的一半。",
+      peak: function (d, h) { return d < 5 && ((h >= 9 && h < 12) || (h >= 14 && h < 18)); }
+    },
+    {
+      id: "ernie-5.5-flash",
+      name: "文心 ERNIE-5.5-Flash",
+      inPeak: 2,
+      inOff: 1,
+      outPeak: 8,
+      outOff: 4,
+      rule: "每日 08:00–22:00 为高峰，22:00–次日 08:00 为空闲；周末不单独区分。",
+      peak: function (d, h) { return h >= 8 && h < 22; }
+    }
+  ];
+
+  var peakModel = OFFPEAK[0];
+
+  function money(v) {
+    if (v >= 1e8) return "¥" + (v / 1e8).toFixed(2) + " 亿";
+    if (v >= 1e4) return "¥" + (v / 1e4).toFixed(1) + " 万";
+    return "¥" + Math.round(v).toLocaleString("zh-CN");
+  }
+
+  function renderPeakTabs() {
+    var box = $("#peakTabs");
+    if (!box) return;
+    box.innerHTML = OFFPEAK.map(function (m) {
+      return '<button type="button" class="peak-tab' + (m.id === peakModel.id ? " is-active" : "") + '" data-peak="' + m.id + '">' + esc(m.name) + "</button>";
+    }).join("");
+  }
+
+  function renderHeat() {
+    var box = $("#peakHeat");
+    if (!box) return;
+    var days = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+    var html = "";
+    for (var d = 0; d < 7; d++) {
+      html += '<div class="heat-row"><b>' + days[d] + "</b>";
+      for (var h = 0; h < 24; h++) {
+        var on = peakModel.peak(d, h);
+        html += '<i class="' + (on ? "is-peak" : "") + '" title="' + days[d] + " " + h + ':00 · ' + (on ? "高峰" : "空闲") + '"></i>';
+      }
+      html += "</div>";
+    }
+    box.innerHTML = html;
+
+    var rule = $("#peakRule");
+    if (rule) {
+      rule.textContent = peakModel.rule + "\n高峰 ¥" + peakModel.inPeak + " / ¥" + peakModel.outPeak + "，空闲 ¥" + peakModel.inOff + " / ¥" + peakModel.outOff + "（输入 / 输出，元每百万 Token）。";
+      rule.style.whiteSpace = "pre-line";
+    }
+  }
+
+  function calcPeak() {
+    var volEl = $("#volSlider"), shiftEl = $("#shiftSlider");
+    if (!volEl || !shiftEl) return;
+
+    var vol = Number(volEl.value);
+    var shift = Number(shiftEl.value) / 100;
+    var perDay = (vol * 1e8) / 1e6; // 百万 tokens / 天
+    var inShare = 0.75, outShare = 0.25;
+
+    var dcPeak = perDay * (inShare * peakModel.inPeak + outShare * peakModel.outPeak);
+    var dcOff = perDay * (inShare * peakModel.inOff + outShare * peakModel.outOff);
+    var dcMix = dcPeak * (1 - shift) + dcOff * shift;
+
+    var mPeak = dcPeak * 30, mMix = dcMix * 30, save = mPeak - mMix;
+    var pct = mPeak > 0 ? (save / mPeak) * 100 : 0;
+
+    $("#volOut").textContent = vol.toFixed(1) + " 亿 tokens";
+    $("#shiftOut").textContent = Math.round(shift * 100) + "%";
+    $("#costPeak").textContent = money(mPeak);
+    $("#costMix").textContent = money(mMix);
+    $("#costSave").textContent = save > 0.5 ? money(save) + "（↓" + Math.round(pct) + "%）" : "—";
+  }
+
+  function initPeak() {
+    var tabs = $("#peakTabs");
+    if (!tabs) return;
+
+    renderPeakTabs();
+
+    var hours = $("#heatHours");
+    if (hours) {
+      var hh = "<span></span>";
+      for (var i = 0; i < 24; i++) hh += "<span>" + (i % 6 === 0 ? i : "") + "</span>";
+      hours.innerHTML = hh;
+    }
+
+    renderHeat();
+    calcPeak();
+
+    tabs.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-peak]");
+      if (!btn) return;
+      peakModel = OFFPEAK.filter(function (m) { return m.id === btn.dataset.peak; })[0] || OFFPEAK[0];
+      renderPeakTabs();
+      renderHeat();
+      calcPeak();
+    });
+
+    $("#volSlider").addEventListener("input", calcPeak);
+    $("#shiftSlider").addEventListener("input", calcPeak);
+  }
+
+  /* ---------------------------------------------------------
      6. 开发者代码面板
      --------------------------------------------------------- */
   var SNIPPETS = {
@@ -899,6 +1025,7 @@
     renderCards();
     initModal();
     initDevPanel();
+    initPeak();
     initCopy();
     initReveal();
     initCounters();
