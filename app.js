@@ -41,7 +41,6 @@
       c1: "#e07a52",
       c2: "#f5b98f",
       tags: ["1M 上下文", "Agent", "深度推理"],
-      short: "Fable / Opus / Sonnet / Haiku 四档全线 1M 上下文，长程 Agent 与代码能力仍是标杆。",
       desc: "Fable 5.2 负责最难的长程推理，Opus 5.6 是长程编码主力，Sonnet 5.6 兼顾速度与智能，Haiku 5.5 承接高并发轻任务。四档统一 1M 上下文、128K 输出。",
       intro: "Claude 当前为 Fable、Opus、Sonnet、Haiku 四档产品线，全部支持 1M Token 上下文与 128K 单次输出，文本与图像输入、工具调用为标配。Fable 5.2 面向需要长程自主规划的高难度任务（$8/$40 每百万 Token）；Opus 5.6 是长程 Agentic 编码与知识工作的默认选择（$4/$20）；Sonnet 5.6 在速度与智能之间取平衡（$2/$10），适合线上主力；Haiku 5.5 面向分类、抽取、路由等高频低延迟场景，100K 以内提示词输入仅 $0.10。同一套提示与工具协议在四档之间通用，便于按环节降档控成本。",
       models: [
@@ -66,7 +65,6 @@
       c1: "#10a37f",
       c2: "#5ee0bd",
       tags: ["1M 上下文", "Coding", "Computer Use"],
-      short: "GPT-6.2 双档：Astra 攻深度推理与 Computer Use，Sol 以 $2/$10 承接通用主力。",
       desc: "Astra 支持 105 万 Token 上下文、128K 输出，主打编码、操作电脑与文档编辑；Sol 沿用 $2/$10 的低价，可开 Ultrafast 加速档。",
       intro: "OpenAI 当前主力是 GPT-6.2 的双档结构：Astra 面向编码、Computer Use 与文档编辑，105 万 Token 上下文、128K 输出，标准价 $8 输入 / $40 输出，缓存输入低至 $0.40；Sol 保持 $2/MTok 输入、$10/MTok 输出、$0.10 缓存输入的价格，是通用高频调用的首选。两个模型都支持 Ultrafast 加速档与多智能体委派（Responses API 的 Multi-agent beta），并且兼容 Chat Completions 与 Responses 两套端点。",
       models: [
@@ -89,7 +87,6 @@
       c1: "#4285f4",
       c2: "#a78bfa",
       tags: ["Gemini 4", "原生多模态", "百万上下文"],
-      short: "Gemini 4 三档 Carbon / Neon / Hydrogen 全线 1M 上下文，Flash-Lite 只要 $0.30。",
       desc: "Carbon 负责前沿深度推理，Neon 均衡，Hydrogen 走快速档；全部原生支持文本、图像、音频、视频与 PDF 直读。",
       intro: "Gemini 4 系列分出三种运行档位：Carbon（$4/$20）偏审慎的深度推理，Neon（$3/$15）在速度与推理深度之间取中，Hydrogen（$1.50/$7.50）主打快速与高吞吐。三档均为 1M 统一上下文、64K 默认输出（可长解码至 1M），原生接受文本、图像、音频、视频与 PDF，并支持搜索接地、代码执行、函数调用与 Computer Use。上一代 Gemini 3.5 Flash-Lite 仍在售，$0.30/$2.50，适合海量低成本任务。",
       models: [
@@ -116,7 +113,6 @@
       c1: "#1e6fff",
       c2: "#38bdf8",
       tags: ["1M 上下文", "Loop Transformer", "国产化"],
-      short: "GLM-5.4 换用 Loop Transformer 架构，1M 上下文，输入 ¥8 / 输出 ¥28。",
       desc: "旗舰 GLM-5.4 擅长复杂编程与长程推理，可用代码生成视频与 3D 模型；5.3-Flash 把单价压到 1/10 并把多模态能力下放。",
       intro: "智谱当前旗舰是 GLM-5.4：Loop Transformer 架构，1M 上下文，输入 ¥8 / 输出 ¥28 每百万 Token，缓存命中 ¥2，擅长复杂编程、长程推理，并能用代码生成视频与 3D 模型，原生接受图片、视频、文件与文本。GLM-5.3-Flash 是原生多模态的轻量档，输入 ¥0.8 / 输出 ¥2.8、缓存命中 ¥0.23，官方称部分能力对齐 Claude Opus 4.8，价格约为其 1/40，适合把多模态能力铺到全量业务。",
       models: [
@@ -140,7 +136,6 @@
       c1: "#6d3ff5",
       c2: "#b18bff",
       tags: ["3 万亿参数", "1M 上下文", "原生视觉"],
-      short: "K3.1 Pro 是 3 万亿参数旗舰，1M 上下文、原生视觉，$2/$10 与 Claude Sonnet 同价。",
       desc: "K3.1 Pro 主打代码、3D 创作与金融建模；Highspeed 版约 3 倍速、价格翻倍；K2 系列将于 12 月底下线。",
       intro: "Kimi 当前旗舰是 K3.1 Pro：3 万亿级参数、原生支持视觉理解、104 万 Token 上下文，在代码、3D 创作、金融研究与建模上提升明显，价格 $2 输入 / $10 输出每百万 Token，缓存命中 $0.20。需要更低延迟时可选 K3.1 Pro Highspeed（约 3 倍速，$4/$20）。上一代 K3 是 2.8 万亿参数的开源旗舰，仍以 $3/$15 提供服务。K2 系列自 2026 年 10 月起停止向新用户开放，12 月底全线下线，建议提前迁移。12 月新公布的 K3.2 Flash（输入 ¥2 / 输出 ¥8、缓存命中 ¥0.04、1M 上下文、原生图片与视频输入）暂未上线 API 开放平台，需联系销售采购。",
       models: [
@@ -164,7 +159,6 @@
       c1: "#ff5c38",
       c2: "#ffb03a",
       tags: ["2.74T 参数", "原生多模态", "第一梯队"],
-      short: "M4 用 2.74 万亿参数、66B 激活打到国产第一梯队，单价只要 Kimi 的一半。",
       desc: "1M 上下文原生多模态，覆盖编程、芯片设计、金融与 Computer Use；语音、音乐、视频产品线一并在售。",
       intro: "MiniMax-M4 是当前旗舰：2.74 万亿总参数、单 Token 激活 66B，1M 上下文，原生多模态，覆盖编程、专业知识、芯片设计、金融商业、3D/游戏/视频设计与 Computer Use，在 12 月的国产评测中与 Kimi K3.1 Pro 并列第一梯队，而每题成本约为其一半。价格 ¥5 输入 / ¥20 输出每百万 Token，缓存读取 ¥0.30，可用 effort 参数调思考深度。轻量档 M3.1-Flash（¥1/¥4）承接高频编码与抽取任务，语音、音乐、视频模型按各自产品线计费。",
       models: [
@@ -188,7 +182,6 @@
       c1: "#2f6bff",
       c2: "#7dd3fc",
       tags: ["Agentic Work", "1M 上下文", "原生视频理解"],
-      short: "Step 5 正式版一个月涨 10 分，专攻 Agentic Work，1M 上下文 ¥7/¥20。",
       desc: "Step 5 以更低 Token 消耗完成复杂工作，原生支持文本、图片与视频输入；Flash 档把多模态推理拉到 ¥0.7 起。",
       intro: "阶跃星辰的旗舰 Step 5 定位 Agentic Work：1M 上下文，原生接受文本、图片与视频，用更低的 Token 消耗完成多步骤任务，输入 ¥7 / 输出 ¥20 每百万 Token（缓存命中 ¥0.70）。Step 3.7 Flash 是多模态推理档，256K 上下文，¥1.35/¥8.1；再往下 Step 3.5 Flash 以 ¥0.7/¥2.1 承接高频调用。语音与视频模型（StepAudio 3、Step-Video）按各自计费方式单独结算。",
       models: [
@@ -213,7 +206,6 @@
       c1: "#0ea5e9",
       c2: "#14b8a6",
       tags: ["医疗垂直", "32K", "私有化"],
-      short: "M3-Plus 把医疗主力价打到 ¥5/¥9，调用即触发医疗搜索能力。",
       desc: "Baichuan-M3-Plus 面向病历与临床场景，M3 保留更强的医疗增强，通用档与私有化部署同步在售。",
       intro: "百川的重心在医疗健康。当前主力 Baichuan-M3-Plus：32K 上下文，输入 ¥5 / 输出 ¥9 每百万 Token（按 0.005 / 0.009 元每千 Token 折算），调用过程会自动触发医疗搜索并按独立价目另计。Baichuan-M3 保留更强的医疗增强能力，¥10/¥30。对医院、保险与健康管理类项目，垂直模型的准确率通常比通用旗舰更关键；平台同时支持私有化部署，满足院内数据不出网的要求。",
       models: [
@@ -236,7 +228,6 @@
       c1: "#2932e1",
       c2: "#6b8cff",
       tags: ["MoE 280B", "1M 上下文", "峰谷定价"],
-      short: "ERNIE-5.5-Flash 是 280B MoE、1M 上下文，高峰 ¥2/¥8、空闲时段直接腰斩。",
       desc: "280B 总参数、14B 激活，编程、3D 建模与知识工作为重点方向；支持峰谷分时计费，夜间成本更低。",
       intro: "文心当前基础模型是 ERNIE-5.5-Flash：280B 总参数、单 Token 激活 14B 的 MoE 架构，1M 上下文，重点优化编程、智能体、知识工作与深度研究，解码速度快。计费采用峰谷分时：08:00–22:00 为高峰，输入 ¥2 / 输出 ¥8；22:00–次日 08:00 为空闲，输入 ¥1 / 输出 ¥4，缓存命中 ¥0.2（空闲 ¥0.1）。对可延迟的批量任务，把调度放到夜间能直接省一半。",
       models: [
@@ -260,7 +251,6 @@
       c1: "#4d6bfe",
       c2: "#8ba0ff",
       tags: ["1M 上下文", "峰谷计费", "高吞吐"],
-      short: "V4.1-Flash 原生多模态、1M 上下文，空闲时段输入只要 ¥1。",
       desc: "deepseek-flash 与 deepseek-v4-pro 均为 1M 上下文、384K 输出，空闲时段价格是高峰的一半。",
       intro: "DeepSeek 当前两条线：deepseek-flash（V4.1-Flash-1214）是这套新架构里最小的尺寸，原生多模态视觉理解，1M 上下文、384K 输出，高峰 ¥2 输入 / ¥8 输出，空闲时段降至 ¥1/¥4，缓存命中低至 ¥0.02；deepseek-v4-pro 面向更难的任务，高峰 ¥9/¥27、空闲 ¥4.5/¥13.5。峰谷按北京时间判定：工作日 9–12 点、14–18 点为高峰，其余时段与周末全天按空闲计费，把批量任务挪到夜间是直接的降本手段。",
       models: [
@@ -283,7 +273,6 @@
       c1: "#7c3aed",
       c2: "#c084fc",
       tags: ["Qwen4-Max", "MoE", "多模态"],
-      short: "Qwen4-Max 是新一代旗舰 MoE 多模态，1M 输入 ¥10/¥30，缓存命中仅 ¥0.5。",
       desc: "融合文本生成、图片与视频理解及深度思考，兼容 OpenAI 与 Anthropic 两套协议，可开显式缓存。",
       intro: "Qwen4-Max 是通义千问新一代旗舰：MoE 架构，融合文本生成、图片与视频理解与深度思考能力，擅长编程开发、办公、前端设计与复杂智能体任务，单次请求支持 1M 输入。价格 ¥10 输入 / ¥30 输出每百万 Token，缓存命中 ¥0.5，批量推理再打五折；同时兼容 OpenAI Chat Completions、Responses、Anthropic Messages 与 DashScope 四套协议，迁移时不必改写调用层。预览版 qwen4-max-preview 已下线，请求会自动路由到正式版。",
       models: [
@@ -305,7 +294,6 @@
       c1: "#2563eb",
       c2: "#06b6d4",
       tags: ["1024K 上下文", "全模态", "超大规模"],
-      short: "Doubao-Seed-Evolving 是持续升级的 Coding & Agent 模型，1024K 上下文 ¥6/¥30。",
       desc: "主模型改为持续升级的 Doubao-Seed-Evolving，12 月 24 日已降价到 ¥3/¥15；2.2-turbo 同价，2.0-lite 统一音视图文理解只要 ¥0.6 起。",
       intro: "豆包 Seed 用「持续升级」的方式维护主模型：doubao-seed-evolving 是当前 Coding & Agent 主力，1024K 上下文、最大 256K 输出，12 月 24 日调价后输入 ¥3 / 输出 ¥15 每百万 Token（原 ¥6/¥30），缓存命中 ¥0.15。同代还有 Seed-2.2-turbo（效果与成本均衡，¥3/¥15，音频输入另计）。Seed-2.0-lite 是首款全模态理解模型，音视图文统一理解，按输入长度分档计费（¥0.6–1.8 / ¥3.6–10.8）。多模态侧 Seedream 负责图像、Seedance 负责视频，按张或按秒单独计费。",
       models: [
@@ -329,7 +317,6 @@
       c1: "#0ea5e9",
       c2: "#6366f1",
       tags: ["Hy4", "限时五折", "3D 生成"],
-      short: "Hy4 目录价 ¥6/¥18，12 月 31 日前按五折结算，实际 ¥3/¥9。",
       desc: "Hy4 目录价 ¥6/¥18，12 月 31 日前按五折结算；配合混元 3D 与图像生成，做游戏美术与工业展示比较顺手。",
       intro: "混元当前主力是 2026 年 11 月发布的 Hy4 系列：目录价 ¥6 输入 / ¥18 输出每百万 Token，自发布起至 12 月 31 日 23:59 按 50% 结算，实际单价 ¥3/¥9（折扣到期后恢复目录价）。腾讯云侧的 TokenHub 还接入了 DeepSeek 等模型并按峰谷计费。混元 3D 与图像生成是差异化能力，适合游戏美术、电商商品展示与工业仿真。",
       models: [
@@ -351,7 +338,6 @@
       c1: "#1d4ed8",
       c2: "#38bdf8",
       tags: ["X2.6", "语音", "国产化"],
-      short: "Spark-X2.6 标价 ¥1.5/¥6，活动期六折、预存卡结算可到四二折。",
       desc: "新一代通用旗舰，支持对话、长文本与多模态推理；语音识别与合成仍是讯飞的传统强项。",
       intro: "星火当前旗舰是 Spark-X2.6：支持对话、长文本与多模态推理，官方标价为输入 ¥1.5 / 输出 ¥6 每百万 Token。讯飞的活动力度较大——截至 12 月 31 日按六折结算（¥0.9/¥3.6），叠加预存卡抵扣后相当于四点二折（¥0.63/¥2.52）。语音识别、合成与方言识别是讯飞的传统强项，适合口语陪练、会议转写与硬件语音交互，按字符或时长单独计费。",
       models: [
@@ -373,7 +359,6 @@
       c1: "#8b5cf6",
       c2: "#f472b6",
       tags: ["1M 上下文", "Agent", "超低价"],
-      short: "SkyClaw-v1.0 百万上下文、输入 ¥0.5、输出 ¥4，主打真实工作流且价格约为同类一半。",
       desc: "面向 Agent 工作流优化，1M 上下文承载长会话与长文档；音乐与视频生成产品线仍在并行迭代。",
       intro: "昆仑万维的天工平台当前主推 SkyClaw-v1.0：Agent 旗舰，1M 上下文，输入 ¥0.50 / 输出 ¥4.00 每百万 Token，官方定位是「主打真实工作流、定价约为同类一半」，适合长时间运行的 Agent 会话与长文档处理。多模态侧有 Skywork R1V4-Lite 等视觉智能体模型，音乐与视频生成产品线仍在并行迭代。对成本敏感又要长上下文的场景，这是目前单价最低的一档之一。",
       models: [
@@ -396,7 +381,6 @@
       c1: "#0891b2",
       c2: "#22d3ee",
       tags: ["原生多模态", "256K", "私有化"],
-      short: "V6.5-Pro 输入 ¥3 / 输出 ¥9，端到端视觉理解不是 CLIP + LLM 拼接。",
       desc: "融合模态架构，图文视频原生统一；Reasoner 档 ¥4/¥16 承担推理类任务，支持私有化与专有云。",
       intro: "商汤日日新采用端到端的融合模态架构，视觉理解不是「CLIP + LLM」两段拼接。当前在售的 V6.5-Pro 输入 ¥3 / 输出 ¥9 每百万 Token，V6.5-Turbo 为 ¥1.5/¥4.5，V6-Reasoner 面向推理任务为 ¥4/¥16，上下文上限 256K（输入 252K / 输出 64K）。视觉、语音与拟人对话模型分别按千 Token、分钟或字符计费。对需要整体方案的企业，商汤的行业交付与私有化能力是主要价值。",
       models: [
@@ -418,6 +402,149 @@
      --------------------------------------------------------- */
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  /* ---------------------------------------------------------
+     0. 多语言运行时（zh 为源语言，en / es / ja 来自 i18n-*.js）
+     --------------------------------------------------------- */
+  var LANGS = ["zh", "en", "es", "ja"];
+  var TITLE_ZH = document.title;
+  var META_ZH = (function () { var m = document.querySelector('meta[name="description"]'); return m ? m.getAttribute("content") : ""; })();
+
+  var LANG = (function () {
+    try {
+      var saved = localStorage.getItem("tf_lang");
+      if (saved && LANGS.indexOf(saved) > -1) return saved;
+      var nav = (navigator.language || "zh").toLowerCase();
+      if (nav.indexOf("es") === 0) return "es";
+      if (nav.indexOf("ja") === 0) return "ja";
+      if (nav.indexOf("en") === 0) return "en";
+    } catch (e) {}
+    return "zh";
+  })();
+
+  /* 仅 JS 用到的少量补充文案 */
+  var EXTRA_UI = {
+    en: {
+      "输入 / 输出，元每百万 Token": "input / output, CNY per million tokens",
+      "# 一个端点，调用全部模型": "# One endpoint, every model",
+      "# 与官方 OpenAI SDK 完全兼容，只改 base_url": "# Drop-in with the official OpenAI SDK — only base_url changes",
+      "# 换成 glm-5.4 / kimi-k3.1-pro 即可": "# swap for glm-5.4 / kimi-k3.1-pro",
+      "// Node 18+，无需额外依赖": "// Node 18+, no extra dependencies",
+      "// 主模型不可用时，由网关按顺序兜底": "// if the primary model is unavailable, the gateway falls back in order",
+      "# SSE 流式返回，首 Token 时延写入响应头 X-First-Token-Ms": "# SSE streaming; first-token latency is in the X-First-Token-Ms header",
+      "# 路由策略": "# routing policy",
+    },
+    es: {
+      "输入 / 输出，元每百万 Token": "entrada / salida, CNY por millón de tokens",
+      "# 一个端点，调用全部模型": "# Un solo endpoint, todos los modelos",
+      "# 与官方 OpenAI SDK 完全兼容，只改 base_url": "# Idéntico al SDK oficial de OpenAI: solo cambia base_url",
+      "# 换成 glm-5.4 / kimi-k3.1-pro 即可": "# cambia a glm-5.4 / kimi-k3.1-pro",
+      "// Node 18+，无需额外依赖": "// Node 18+, sin dependencias extra",
+      "// 主模型不可用时，由网关按顺序兜底": "// si el modelo principal falla, la pasarela conmuta en orden",
+      "# SSE 流式返回，首 Token 时延写入响应头 X-First-Token-Ms": "# Streaming SSE; la latencia del primer token va en la cabecera X-First-Token-Ms",
+      "# 路由策略": "# política de enrutado"
+    },
+    ja: {
+      "输入 / 输出，元每百万 Token": "入力 / 出力、100 万トークンあたり人民元",
+      "# 一个端点，调用全部模型": "# 1 つのエンドポイントで、すべてのモデルへ",
+      "# 与官方 OpenAI SDK 完全兼容，只改 base_url": "# 公式 OpenAI SDK とそのまま互換 — base_url だけ変更",
+      "# 换成 glm-5.4 / kimi-k3.1-pro 即可": "# glm-5.4 / kimi-k3.1-pro に差し替え可能",
+      "// Node 18+，无需额外依赖": "// Node 18+、追加依存なし",
+      "// 主模型不可用时，由网关按顺序兜底": "// 主力モデルが使えない場合、ゲートウェイが順にフォールバック",
+      "# SSE 流式返回，首 Token 时延写入响应头 X-First-Token-Ms": "# SSE ストリーミング。初回トークン遅延は X-First-Token-Ms ヘッダーに記載",
+      "# 路由策略": "# ルーティングポリシー"
+    }
+  };
+
+  var SNIP_MSG = {
+    en: {
+      "用三句话解释模型路由": "Explain model routing in three sentences",
+      "写一个 SQL 慢查询排查清单": "Write a checklist for debugging slow SQL queries",
+      "对比三家模型的上下文成本": "Compare the context cost of three models",
+      "给这段产品文案写 3 个标题": "Write 3 headlines for this product copy",
+      "# 输入 / 输出 / 缓存 Token 分项": "# input / output / cached tokens, itemised"
+    },
+    es: {
+      "用三句话解释模型路由": "Explica el enrutado de modelos en tres frases",
+      "写一个 SQL 慢查询排查清单": "Escribe una lista para depurar consultas SQL lentas",
+      "对比三家模型的上下文成本": "Compara el coste de contexto de tres modelos",
+      "给这段产品文案写 3 个标题": "Escribe 3 titulares para este texto de producto",
+      "# 输入 / 输出 / 缓存 Token 分项": "# tokens de entrada / salida / caché, desglosados"
+    },
+    ja: {
+      "用三句话解释模型路由": "モデルルーティングを 3 文で説明して",
+      "写一个 SQL 慢查询排查清单": "SQL の遅いクエリを調べるチェックリストを書いて",
+      "对比三家模型的上下文成本": "3 モデルのコンテキストコストを比較して",
+      "给这段产品文案写 3 个标题": "この商品コピーに 3 つの見出しを付けて",
+      "# 输入 / 输出 / 缓存 Token 分项": "# 入力 / 出力 / キャッシュのトークン内訳"
+    }
+  };
+  Object.keys(SNIP_MSG).forEach(function (k) { Object.keys(SNIP_MSG[k]).forEach(function (m) { EXTRA_UI[k][m] = SNIP_MSG[k][m]; }); });
+
+  function D() { return (window.TF_I18N && window.TF_I18N[LANG]) || null; }
+
+  function normWs(s) { return String(s).replace(/\s+/g, " ").trim(); }
+
+  function L(zh) {
+    if (LANG === "zh") return zh;
+    var d = D();
+    var dict = (d && d.ui) || {};
+    var t = dict[zh];
+    if (t == null) t = dict[normWs(zh)];
+    if (t != null) return t;
+    var ex = EXTRA_UI[LANG];
+    if (ex) { if (ex[zh] != null) return ex[zh]; if (ex[normWs(zh)] != null) return ex[normWs(zh)]; }
+    return zh;
+  }
+
+  /* 品牌拉丁名（非中文界面用） */
+  var BRAND = {
+    glm: "Zhipu GLM", stepfun: "StepFun", baichuan: "Baichuan", ernie: "ERNIE",
+    deepseek: "DeepSeek", qwen: "Qwen", seed: "Doubao Seed", hunyuan: "Tencent Hunyuan",
+    spark: "iFLYTEK Spark", skywork: "Skywork", sensenova: "SenseNova"
+  };
+  function displayName(p) {
+    return LANG === "zh" ? p.name : (BRAND[p.id] || p.name);
+  }
+
+  /* “2,000 万 / 日” → “20M / day”（非中文/日文界面） */
+  function trimNum(v) { return (Math.round(v * 100) / 100).toString(); }
+  function shortNum(v) {
+    if (v >= 1e9) return trimNum(v / 1e9) + "B";
+    if (v >= 1e6) return trimNum(v / 1e6) + "M";
+    if (v >= 1e3) return trimNum(v / 1e3) + "K";
+    return String(v);
+  }
+  function locNum(s) {
+    if (LANG === "zh") return s;
+    if (LANG === "ja") return String(s).replace(/亿/g, "億");
+    var day = LANG === "es" ? "/ día" : "/ day";
+    return String(s)
+      .replace(/(\d[\d,]*(?:\.\d+)?)\s*亿/g, function (m, v) { return shortNum(parseFloat(v.replace(/,/g, "")) * 1e8); })
+      .replace(/(\d[\d,]*(?:\.\d+)?)\s*万/g, function (m, v) { return shortNum(parseFloat(v.replace(/,/g, "")) * 1e4); })
+      .replace(/\/ 日/g, day);
+  }
+
+  function PT(p, field) {
+    if (LANG === "zh") return p[field];
+    var d = D();
+    var e = d && d.p && d.p[p.id];
+    var v = e && e[field];
+    return v != null ? v : p[field];
+  }
+
+  function PR(p, zhRole) {
+    if (LANG === "zh") return zhRole;
+    var d = D();
+    var e = d && d.p && d.p[p.id] && d.p[p.id].roles;
+    return (e && e[zhRole]) || zhRole;
+  }
+
+  /* 卡片上的“¥2 起”：中文保留“起”，其他语言用 “+” */
+  function priceTag(s) {
+    if (LANG === "zh") return s;
+    return String(s).replace(/\s*起\s*$/, "+");
+  }
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -485,13 +612,13 @@
 
   function heroSource(model) {
     return [
-      "# 一个端点，调用全部模型",
+      L("# 一个端点，调用全部模型"),
       "curl https://api.tokenflow.cn/v1/chat/completions \\",
       '  -H "Authorization: Bearer $TOKENFLOW_KEY" \\',
       '  -H "Content-Type: application/json" \\',
       "  -d '{",
       '        "model": "' + model + '",',
-      '        "messages": [{"role": "user", "content": "你好，介绍一下自己"}],',
+      '        "messages": [{"role": "user", "content": "' + L("你好，介绍一下自己") + '"}],',
       '        "stream": true',
       "      }'"
     ].join("\n");
@@ -533,19 +660,19 @@
       '<article class="mcard" data-id="' + p.id + '">' +
         '<div class="mcard-top">' +
           '<span class="mono-mark" style="--c1:' + p.c1 + ";--c2:" + p.c2 + '">' + esc(p.mark) + "</span>" +
-          '<div class="mcard-title"><h3>' + esc(p.name) + "</h3><p>" + esc(p.org) + "</p></div>" +
+          '<div class="mcard-title"><h3>' + esc(displayName(p)) + "</h3><p>" + esc(PT(p, "org")) + "</p></div>" +
         "</div>" +
-        '<p class="mcard-desc">' + esc(p.desc) + "</p>" +
+        '<p class="mcard-desc">' + esc(PT(p, "desc")) + "</p>" +
         '<div class="chips">' + models + "</div>" +
         '<dl class="mcard-stats">' +
-          "<div><dt>输入价 / 百万</dt><dd>" + esc(p.pin) + "</dd></div>" +
-          "<div><dt>输出价 / 百万</dt><dd>" + esc(p.pout) + "</dd></div>" +
-          "<div><dt>上下文</dt><dd>" + esc(p.ctx) + "</dd></div>" +
-          "<div><dt>日请求容量</dt><dd>" + esc(p.daily) + "</dd></div>" +
+          "<div><dt>" + L("输入价 / 百万") + "</dt><dd>" + esc(priceTag(p.pin)) + "</dd></div>" +
+          "<div><dt>" + L("输出价 / 百万") + "</dt><dd>" + esc(priceTag(p.pout)) + "</dd></div>" +
+          "<div><dt>" + L("上下文") + "</dt><dd>" + esc(p.ctx) + "</dd></div>" +
+          "<div><dt>" + L("日请求容量") + "</dt><dd>" + esc(locNum(p.daily)) + "</dd></div>" +
         "</dl>" +
         '<div class="mcard-foot">' +
-          '<button class="mcard-more" data-open="' + p.id + '">查看详解 <span aria-hidden="true">→</span></button>' +
-          '<span class="mcard-date">' + PRICE_DATE.slice(5) + ' 报价</span>' +
+          '<button class="mcard-more" data-open="' + p.id + '">' + L("查看详解") + ' <span aria-hidden="true">→</span></button>' +
+          '<span class="mcard-date">' + PRICE_DATE.slice(5) + L(" 报价") + "</span>" +
         "</div>" +
       "</article>"
     );
@@ -600,45 +727,45 @@
      5. 详情弹窗
      --------------------------------------------------------- */
   function modalHTML(p) {
-    var tags = p.tags.map(function (t) { return '<span class="chip">' + esc(t) + "</span>"; }).join("");
+    var tags = PT(p, "tags").map(function (t) { return '<span class="chip">' + esc(t) + "</span>"; }).join("");
 
     var rows = p.models.map(function (m) {
       return (
-        "<tr><td>" + esc(m.n) + "</td><td>" + esc(m.t) + "</td><td>" + esc(m.ctx) +
-        "</td><td>" + esc(m.pin) + "</td><td>" + esc(m.pout) + "</td></tr>"
+        "<tr><td>" + esc(m.n) + "</td><td>" + esc(PR(p, m.t)) + "</td><td>" + esc(m.ctx) +
+        "</td><td>" + esc(L(m.pin)) + "</td><td>" + esc(L(m.pout)) + "</td></tr>"
       );
     }).join("");
 
     var caps = p.cap.map(function (c) {
-      return "<div><b>" + esc(c[0]) + "</b><span>" + esc(c[1]) + "</span></div>";
+      return "<div><b>" + esc(locNum(c[0])) + "</b><span>" + esc(L(c[1])) + "</span></div>";
     }).join("");
 
-    var scenes = p.scenes.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
+    var scenes = PT(p, "scenes").map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
 
     return (
       '<div class="m-head">' +
         '<span class="mono-mark" style="--c1:' + p.c1 + ";--c2:" + p.c2 + '">' + esc(p.mark) + "</span>" +
-        "<div><h2 id=\"modalTitle\">" + esc(p.name) + "</h2><p>" + esc(p.org) + "</p></div>" +
+        "<div><h2 id=\"modalTitle\">" + esc(displayName(p)) + "</h2><p>" + esc(PT(p, "org")) + "</p></div>" +
       "</div>" +
       '<div class="m-tags">' + tags + "</div>" +
-      '<p class="m-intro">' + esc(p.intro) + "</p>" +
+      '<p class="m-intro">' + esc(PT(p, "intro")) + "</p>" +
 
-      '<p class="m-sec-title">代表模型</p>' +
-      '<table class="m-table"><thead><tr><th>模型 ID</th><th>定位</th><th>上下文</th><th>输入 / 百万</th><th>输出 / 百万</th></tr></thead>' +
+      '<p class="m-sec-title">' + L("代表模型") + "</p>" +
+      '<table class="m-table"><thead><tr><th>' + L("模型 ID") + "</th><th>" + L("定位") + "</th><th>" + L("上下文") + "</th><th>" + L("输入 / 百万") + "</th><th>" + L("输出 / 百万") + "</th></tr></thead>" +
       "<tbody>" + rows + "</tbody></table>" +
 
-      '<p class="m-sec-title">服务容量</p>' +
+      '<p class="m-sec-title">' + L("服务容量") + "</p>" +
       '<div class="m-cap">' + caps + "</div>" +
 
-      '<p class="m-sec-title">适用场景</p>' +
+      '<p class="m-sec-title">' + L("适用场景") + "</p>" +
       '<div class="m-scenes">' + scenes + "</div>" +
 
       '<div class="m-foot">' +
-        '<a class="btn btn-primary" href="#cta">用该模型创建密钥</a>' +
-        '<a class="btn btn-outline" href="#dev">查看接入文档</a>' +
+        '<a class="btn btn-primary" href="#cta">' + L("用该模型创建密钥") + "</a>" +
+        '<a class="btn btn-outline" href="#dev">' + L("查看接入文档") + "</a>" +
       "</div>" +
-      '<p class="m-src-line">报价单日期 <b>' + PRICE_DATE + '</b> · <a href="' + (PRICE_SRC[p.id] || "#") + '" target="_blank" rel="noopener">核对官方价目页 ↗</a></p>' +
-      '<p class="m-note">价格取自各厂商官方公开价目（' + PRICE_DATE + ' 核对于官网）：国际模型以 USD、国产模型以 CNY 计，均为每百万 Token 单价；含峰谷或阶梯定价的取标价 / 高峰价。容量为独立口径、非同时叠加，实际以控制台实时报价与合同为准。模型名称与商标归各自权利人所有。</p>'
+      '<p class="m-src-line">' + L("报价单日期") + " <b>" + PRICE_DATE + '</b> · <a href="' + (PRICE_SRC[p.id] || "#") + '" target="_blank" rel="noopener">' + L("核对官方价目页 ↗") + "</a></p>" +
+      '<p class="m-note">' + L("价格取自各厂商官方公开价目（") + PRICE_DATE + L(" 核对于官网）：国际模型以 USD、国产模型以 CNY 计，均为每百万 Token 单价；含峰谷或阶梯定价的取标价 / 高峰价。容量为独立口径、非同时叠加，实际以控制台实时报价与合同为准。模型名称与商标归各自权利人所有。") + "</p>"
     );
   }
 
@@ -702,19 +829,41 @@
     }
   ];
 
+  var PEAK_RULES = {
+    en: {
+      ds: "Weekdays 09:00–12:00 and 14:00–18:00 are peak (Beijing time); all other hours, weekends and Chinese public holidays are off-peak.",
+      dspro: "Shares the V4.1-Flash peak/off-peak schedule; off-peak prices are half of peak.",
+      ernie: "Every day 08:00–22:00 is peak and 22:00–08:00 is off-peak; weekends are not treated separately."
+    },
+    es: {
+      ds: "Laborables de 09:00 a 12:00 y de 14:00 a 18:00 son punta (hora de Pekín); el resto de horas, fines de semana y festivos chinos son valle.",
+      dspro: "Comparte el calendario de V4.1-Flash; el valle cuesta la mitad que la punta.",
+      ernie: "Cada día 08:00–22:00 es punta y 22:00–08:00 es valle; los fines de semana no se distinguen."
+    },
+    ja: {
+      ds: "平日 9:00–12:00 と 14:00–18:00 がピーク（北京時間）。それ以外の時間帯・週末・中国の法定休日は終日オフピークです。",
+      dspro: "V4.1-Flash と同じピーク／オフピーク規則。オフピークはピークの半額です。",
+      ernie: "毎日 08:00–22:00 がピーク、22:00–翌 08:00 がオフピーク。週末は区別しません。"
+    }
+  };
+
   var peakModel = OFFPEAK[0];
 
   function money(v) {
-    if (v >= 1e8) return "¥" + (v / 1e8).toFixed(2) + " 亿";
-    if (v >= 1e4) return "¥" + (v / 1e4).toFixed(1) + " 万";
-    return "¥" + Math.round(v).toLocaleString("zh-CN");
+    if (LANG === "zh" || LANG === "ja") {
+      if (v >= 1e8) return "¥" + (v / 1e8).toFixed(2) + (LANG === "ja" ? " 億" : " 亿");
+      if (v >= 1e4) return "¥" + (v / 1e4).toFixed(1) + " 万";
+    }
+    var loc = LANG === "es" ? "es-ES" : "en-US";
+    return "¥" + Math.round(v).toLocaleString(loc);
   }
 
   function renderPeakTabs() {
     var box = $("#peakTabs");
     if (!box) return;
     box.innerHTML = OFFPEAK.map(function (m) {
-      return '<button type="button" class="peak-tab' + (m.id === peakModel.id ? " is-active" : "") + '" data-peak="' + m.id + '">' + esc(m.name) + "</button>";
+      var nm = LANG === "zh" ? m.name : m.name.replace("文心", "ERNIE").replace("  ", " ").trim();
+      return '<button type="button" class="peak-tab' + (m.id === peakModel.id ? " is-active" : "") + '" data-peak="' + m.id + '">' + esc(nm) + "</button>";
     }).join("");
   }
 
@@ -724,10 +873,10 @@
     var days = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
     var html = "";
     for (var d = 0; d < 7; d++) {
-      html += '<div class="heat-row"><b>' + days[d] + "</b>";
+      html += '<div class="heat-row"><b>' + L(days[d]) + "</b>";
       for (var h = 0; h < 24; h++) {
         var on = peakModel.peak(d, h);
-        html += '<i class="' + (on ? "is-peak" : "") + '" title="' + days[d] + " " + h + ':00 · ' + (on ? "高峰" : "空闲") + '"></i>';
+        html += '<i class="' + (on ? "is-peak" : "") + '" title="' + L(days[d]) + " " + h + ':00 · ' + (on ? L("高峰") : L("空闲")) + '"></i>';
       }
       html += "</div>";
     }
@@ -735,7 +884,12 @@
 
     var rule = $("#peakRule");
     if (rule) {
-      rule.textContent = peakModel.rule + "\n高峰 ¥" + peakModel.inPeak + " / ¥" + peakModel.outPeak + "，空闲 ¥" + peakModel.inOff + " / ¥" + peakModel.outOff + "（输入 / 输出，元每百万 Token）。";
+      var rk = peakModel.id === "ernie-5.5-flash" ? "ernie" : (peakModel.id === "deepseek-v4-pro" ? "dspro" : "ds");
+      var base = LANG === "zh" ? peakModel.rule : ((PEAK_RULES[LANG] && PEAK_RULES[LANG][rk]) || peakModel.rule);
+      var tail = LANG === "zh"
+        ? "高峰 ¥" + peakModel.inPeak + " / ¥" + peakModel.outPeak + "，空闲 ¥" + peakModel.inOff + " / ¥" + peakModel.outOff + "（输入 / 输出，元每百万 Token）。"
+        : L("高峰") + " ¥" + peakModel.inPeak + " / ¥" + peakModel.outPeak + " · " + L("空闲") + " ¥" + peakModel.inOff + " / ¥" + peakModel.outOff + " (" + L("输入 / 输出，元每百万 Token") + ")";
+      rule.textContent = base + "\n" + tail;
       rule.style.whiteSpace = "pre-line";
     }
   }
@@ -756,11 +910,13 @@
     var mPeak = dcPeak * 30, mMix = dcMix * 30, save = mPeak - mMix;
     var pct = mPeak > 0 ? (save / mPeak) * 100 : 0;
 
-    $("#volOut").textContent = vol.toFixed(1) + " 亿 tokens";
+    var VOL_TPL = { zh: " 亿 tokens", en: " × 100M tokens", es: " × 100 M tokens", ja: " 億 tokens" };
+    var SAVE_TPL = { zh: "（↓{p}%）", en: " (↓{p}%)", es: " (↓{p} %)", ja: "（↓{p}%）" };
+    $("#volOut").textContent = vol.toFixed(1) + (VOL_TPL[LANG] || VOL_TPL.zh);
     $("#shiftOut").textContent = Math.round(shift * 100) + "%";
     $("#costPeak").textContent = money(mPeak);
     $("#costMix").textContent = money(mMix);
-    $("#costSave").textContent = save > 0.5 ? money(save) + "（↓" + Math.round(pct) + "%）" : "—";
+    $("#costSave").textContent = save > 0.5 ? money(save) + (SAVE_TPL[LANG] || SAVE_TPL.zh).replace("{p}", Math.round(pct)) : "—";
   }
 
   function initPeak() {
@@ -795,9 +951,10 @@
   /* ---------------------------------------------------------
      6. 开发者代码面板
      --------------------------------------------------------- */
-  var SNIPPETS = {
+  function buildSnippets() {
+    return {
     python: [
-      "# 与官方 OpenAI SDK 完全兼容，只改 base_url",
+      L("# 与官方 OpenAI SDK 完全兼容，只改 base_url"),
       "from openai import OpenAI",
       "",
       "client = OpenAI(",
@@ -806,17 +963,17 @@
       ")",
       "",
       "resp = client.chat.completions.create(",
-      '    model="claude-sonnet-5-6",        # 换成 glm-5.4 / kimi-k3.1-pro 即可',
-      '    messages=[{"role": "user", "content": "用三句话解释模型路由"}],',
+      '    model="claude-sonnet-5-6",        ' + L("# 换成 glm-5.4 / kimi-k3.1-pro 即可"),
+      '    messages=[{"role": "user", "content": "' + L("用三句话解释模型路由") + '"}],',
       "    temperature=0.7,",
       ")",
       "",
       "print(resp.choices[0].message.content)",
-      "print(resp.usage)   # 输入 / 输出 / 缓存 Token 分项"
+      "print(resp.usage)   " + L("# 输入 / 输出 / 缓存 Token 分项")
     ].join("\n"),
 
     node: [
-      "// Node 18+，无需额外依赖",
+      L("// Node 18+，无需额外依赖"),
       'import OpenAI from "openai";',
       "",
       "const client = new OpenAI({",
@@ -826,8 +983,8 @@
       "",
       "const res = await client.chat.completions.create({",
       '  model: "gpt-6.2-sol",',
-      '  messages: [{ role: "user", content: "写一个 SQL 慢查询排查清单" }],',
-      "  // 主模型不可用时，由网关按顺序兜底",
+      '  messages: [{ role: "user", content: "' + L("写一个 SQL 慢查询排查清单") + '" }],',
+      "  " + L("// 主模型不可用时，由网关按顺序兜底"),
       '  extra_body: { fallback_models: ["glm-5.4", "deepseek-flash"] },',
       "});",
       "",
@@ -840,22 +997,22 @@
       '  -H "Content-Type: application/json" \\',
       "  -d '{",
       '        "model": "kimi-k3.1-pro",',
-      '        "messages": [{"role": "user", "content": "对比三家模型的上下文成本"}],',
+      '        "messages": [{"role": "user", "content": "' + L("对比三家模型的上下文成本") + '"}],',
       '        "max_tokens": 2048',
       "      }'"
     ].join("\n"),
 
     stream: [
-      "# SSE 流式返回，首 Token 时延写入响应头 X-First-Token-Ms",
+      L("# SSE 流式返回，首 Token 时延写入响应头 X-First-Token-Ms"),
       "from openai import OpenAI",
       "",
       'client = OpenAI(base_url="https://api.tokenflow.cn/v1", api_key="sk-tokenflow-xxx")',
       "",
       "stream = client.chat.completions.create(",
       '    model="gemini-4-hydrogen",',
-      '    messages=[{"role": "user", "content": "给这段产品文案写 3 个标题"}],',
+      '    messages=[{"role": "user", "content": "' + L("给这段产品文案写 3 个标题") + '"}],',
       "    stream=True,",
-      '    extra_headers={"X-TokenFlow-Route": "auto"},   # 路由策略',
+      '    extra_headers={"X-TokenFlow-Route": "auto"},   ' + L("# 路由策略"),
       ")",
       "",
       "for chunk in stream:",
@@ -863,12 +1020,13 @@
       '        print(chunk.choices[0].delta.content, end="", flush=True)'
     ].join("\n")
   };
+  }
 
   var curLang = "python";
 
   function renderDevCode() {
     var code = $("#devCode code");
-    if (code) code.innerHTML = highlight(SNIPPETS[curLang]);
+    if (code) code.innerHTML = highlight(buildSnippets()[curLang]);
   }
 
   function initDevPanel() {
@@ -924,13 +1082,13 @@
   /* ---------------------------------------------------------
      8. logo 条
      --------------------------------------------------------- */
-  function initLogos() {
+  function renderLogos() {
     var track = $("#logoTrack");
     if (!track) return;
     track.innerHTML = PROVIDERS.map(function (p) {
       return (
         '<span><i style="background:linear-gradient(140deg,' + p.c1 + "," + p.c2 + ')"></i>' +
-        esc(p.name.split(" ")[0]) +
+        esc(displayName(p).split(" ")[0]) +
         "</span>"
       );
     }).join("");
@@ -964,6 +1122,7 @@
   function initCounters() {
     var nums = $$("[data-count]");
     if (!nums.length) return;
+    if (LANG !== "zh") { refreshCounters(); return; }
     var run = function (el) {
       var target = Number(el.dataset.count);
       var suffix = el.dataset.suffix || "";
@@ -1043,12 +1202,108 @@
   }
 
   /* ---------------------------------------------------------
+     10.5 多语言：DOM 翻译与切换
+     --------------------------------------------------------- */
+  var SKIP_SEL = "#modelGrid,#modalBody,#peakHeat,#peakTabs,#devCode,#heroCode,#heatHours,#peakRule,.cap b";
+
+  function translateDom() {
+    var d = D();
+    var map = LANG === "zh" ? null : ((d && d.ui) || {});
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var p = node.parentNode;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        var tag = p.nodeName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA") return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest(SKIP_SEL)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      if (node.__tf === undefined) node.__tf = node.nodeValue;
+      var raw = node.__tf;
+      if (LANG === "zh") { node.nodeValue = raw; return; }
+      var m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
+      var core = m[2];
+      if (!core) { node.nodeValue = raw; return; }
+      var tr = map[core];
+      if (tr == null) tr = map[normWs(core)];
+      if (tr == null) { var ex = EXTRA_UI[LANG]; if (ex) tr = ex[core] != null ? ex[core] : ex[normWs(core)]; }
+      node.nodeValue = tr == null ? raw : m[1] + tr + m[3];
+    });
+
+    var htmls = d && d.html;
+    $$("[data-i18n-html]").forEach(function (el) {
+      if (el.__tfHtml === undefined) el.__tfHtml = el.innerHTML;
+      el.innerHTML = LANG === "zh" ? el.__tfHtml : ((htmls && htmls[el.dataset.i18nHtml]) || el.__tfHtml);
+    });
+
+    var search = $("#modelSearch");
+    if (search) {
+      if (search.__tfPh === undefined) search.__tfPh = search.getAttribute("placeholder") || "";
+      search.setAttribute("placeholder", LANG === "zh" ? search.__tfPh : ((d && d.ph && d.ph.search) || search.__tfPh));
+    }
+  }
+
+  function refreshCounters() {
+    var ZH = ["8 亿", "4,000 万", "50 万", "3,000"];
+    var keys = ["seedTpm", "gemini", "rpm", "video"];
+    var d = D();
+    $$("[data-count]").forEach(function (el, i) {
+      var vals = LANG === "zh" ? ZH : (d && d.counts ? keys.map(function (k) { return d.counts[k]; }) : ZH);
+      el.textContent = vals[i] || "";
+    });
+  }
+
+  function updateSwitcher() {
+    $$("#langSwitch [data-lang]").forEach(function (b) {
+      var on = b.dataset.lang === LANG;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function applyLanguage(lang, opts) {
+    if (LANGS.indexOf(lang) < 0) lang = "zh";
+    LANG = lang;
+    try { localStorage.setItem("tf_lang", lang); } catch (e) {}
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+    var d = D();
+    document.title = lang === "zh" ? TITLE_ZH : ((d && d.title) || TITLE_ZH);
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", lang === "zh" ? META_ZH : ((d && d.desc) || META_ZH));
+
+    translateDom();
+    updateSwitcher();
+    if (!(opts && opts.initial)) refreshCounters();
+    renderLogos();
+    renderHeroCode();
+    renderCards();
+    renderPeakTabs();
+    renderHeat();
+    calcPeak();
+    renderDevCode();
+  }
+
+  function initLangSwitch() {
+    var box = $("#langSwitch");
+    if (!box) return;
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-lang]");
+      if (!b || b.dataset.lang === LANG) return;
+      applyLanguage(b.dataset.lang);
+    });
+  }
+
+  /* ---------------------------------------------------------
      11. 初始化
      --------------------------------------------------------- */
   function boot() {
     var pd = $("#priceDate");
     if (pd) pd.textContent = PRICE_DATE;
-    initLogos();
+    renderLogos();
     initHeroModels();
     initModelTabs();
     renderCards();
@@ -1060,12 +1315,9 @@
     initCounters();
     initBars();
     initNav();
+    initLangSwitch();
+    applyLanguage(LANG, { initial: true });
 
-    // 卡片进场的轻微错峰
-    var grid = $("#modelGrid");
-    if (grid) {
-      grid.addEventListener("mouseover", function () {}, { passive: true });
-    }
   }
 
   if (document.readyState === "loading") {

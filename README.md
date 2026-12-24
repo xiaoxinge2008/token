@@ -8,11 +8,21 @@
 
 ```
 tokenflow/
-├── index.html    页面结构与全部文案
+├── index.html    页面结构与全部中文文案（源语言）
 ├── styles.css    设计系统与响应式样式
-├── app.js        模型数据 + 交互（筛选、搜索、详情弹窗、代码切换、动画）
+├── app.js        模型数据 + 交互 + 多语言运行时（筛选、搜索、弹窗、代码切换、动画）
+├── i18n-en.js    英文语言包（界面文案 + 16 家厂商介绍）
+├── i18n-es.js    西班牙语语言包
+├── i18n-ja.js    日语语言包
 └── README.md
 ```
+
+## 多语言
+
+- 源语言是中文，直接写在 `index.html` 与 `app.js` 的 `PROVIDERS` 里；其他语言放在 `i18n-*.js`：`ui`（按中文原文索引的界面词典）、`html`（含标签块的整段替换）、`p`（各厂商的 org / desc / intro / tags / scenes / roles）、`counts`、`ph`。
+- 切换时 `applyLanguage()` 会翻译 DOM 文本节点、重渲染卡片/热力图/代码示例，并写入 `localStorage.tf_lang`；切回中文从 `node.__tf` 还原，不丢原文。
+- 新增界面文案：在 HTML 里照常写中文，到三个 `i18n-*.js` 的 `ui` 里补同键翻译即可；缺译时自动回退中文。
+- 新增厂商：在 `PROVIDERS` 加条目后，在三个语言包的 `p.<id>` 补 `org / desc / intro / tags / scenes / roles`。
 
 直接双击 `index.html` 即可预览，无需构建、无需联网（不依赖任何 CDN 与外部字体）。
 
@@ -22,7 +32,7 @@ tokenflow/
 | --- | --- |
 | 顶部公告 + 导航 | 新模型上线与赠额提示，滚动吸顶，移动端汉堡菜单 |
 | Hero | 主标题、四个关键指标、可切换模型的 cURL 示例卡 |
-| 模型矩阵 | 16 家厂商，版本与价格为 **2026-12-24** 官网口径（每日核价，`app.js` 顶部 `PRICE_DATE` 控制日期；每张卡带报价日角标，弹窗带官方价目页链接）：国际 3（Claude Fable 5.2/Opus 5.6/Sonnet 5.6、GPT‑6.2 Astra/Sol、Gemini 4 Carbon/Neon/Hydrogen）、国产六小龙 6（智谱 GLM‑5.4 / 5.3‑FlashX、Kimi K3.1 Pro、MiniMax M4 / M4‑Highspeed、阶跃 Step 5、百川 M3‑Plus、文心 ERNIE‑5.5 Flash）、国产其他 7（DeepSeek V4.1 Flash、通义 Qwen4‑Max、豆包 Seed Evolving / 2.2‑turbo、混元 Hy4、星火 X2.6、天工 SkyClaw v1.0、商汤 V6.5）。支持分组筛选 + 关键词搜索，可打开详情弹窗查看简介、代表模型表、服务容量与适用场景 |
+| 模型矩阵 | 16 家厂商，版本与价格为 **2026-12-24** 官网口径（每日核价，`app.js` 顶部 `PRICE_DATE` 控制日期；每张卡带报价日角标，弹窗带官方价目页链接）。**支持中文 / English / Español / 日本語 四语一键切换**（导航栏右侧分段开关，选择记入 localStorage，首次按浏览器语言自动匹配）：国际 3（Claude Fable 5.2/Opus 5.6/Sonnet 5.6、GPT‑6.2 Astra/Sol、Gemini 4 Carbon/Neon/Hydrogen）、国产六小龙 6（智谱 GLM‑5.4 / 5.3‑FlashX、Kimi K3.1 Pro、MiniMax M4 / M4‑Highspeed、阶跃 Step 5、百川 M3‑Plus、文心 ERNIE‑5.5 Flash）、国产其他 7（DeepSeek V4.1 Flash、通义 Qwen4‑Max、豆包 Seed Evolving / 2.2‑turbo、混元 Hy4、星火 X2.6、天工 SkyClaw v1.0、商汤 V6.5）。支持分组筛选 + 关键词搜索，可打开详情弹窗查看简介、代表模型表、服务容量与适用场景 |
 | 平台架构 | 三层示意：调用方 → 聚流网关（鉴权 / 路由 / 限流 / 缓存 / 计量 / 追踪）→ 供应渠道 |
 | 核心能力 | 协议兼容、路由与故障切换、用量核算、密钥额度、可观测性、数据合规 |
 | 服务容量 | 数字计数动画 + 代表模型 TPM 对比条形图 |

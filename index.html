@@ -48,6 +48,13 @@
       <a class="btn btn-primary" href="#cta">免费接入</a>
     </div>
 
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+      <button type="button" data-lang="zh" class="is-active" aria-pressed="true">中</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日</button>
+    </div>
+
     <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
@@ -70,11 +77,11 @@
       <p class="eyebrow" data-reveal>
         <span class="pulse"></span>大模型 Token 聚合分发平台
       </p>
-      <h1 data-reveal>
+      <h1 data-reveal data-i18n-html="hero.h1">
         一个 API，<br />
         接完<span class="grad">国内六小龙</span><br />与<span class="grad">全球三大模型</span>
       </h1>
-      <p class="lede" data-reveal>
+      <p class="lede" data-reveal data-i18n-html="hero.lede">
         把多供应商的协议、计费与稳定性差异收进一个网关。统一密钥、<span class="nw">统一路由</span>、<span class="nw">统一计量</span>，
         让企业从“试过 AI”走到“规模化运行 AI”。
       </p>
@@ -641,6 +648,9 @@
   </div>
 </dialog>
 
+<script src="i18n-en.js"></script>
+<script src="i18n-es.js"></script>
+<script src="i18n-ja.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
