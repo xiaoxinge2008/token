@@ -410,14 +410,11 @@
   var TITLE_ZH = document.title;
   var META_ZH = (function () { var m = document.querySelector('meta[name="description"]'); return m ? m.getAttribute("content") : ""; })();
 
+  /* 默认中文；仅当用户在下拉列表里主动选择过，才读取本地记忆 */
   var LANG = (function () {
     try {
       var saved = localStorage.getItem("tf_lang");
       if (saved && LANGS.indexOf(saved) > -1) return saved;
-      var nav = (navigator.language || "zh").toLowerCase();
-      if (nav.indexOf("es") === 0) return "es";
-      if (nav.indexOf("ja") === 0) return "ja";
-      if (nav.indexOf("en") === 0) return "en";
     } catch (e) {}
     return "zh";
   })();
@@ -1204,7 +1201,7 @@
   /* ---------------------------------------------------------
      10.5 多语言：DOM 翻译与切换
      --------------------------------------------------------- */
-  var SKIP_SEL = "#modelGrid,#modalBody,#peakHeat,#peakTabs,#devCode,#heroCode,#heatHours,#peakRule,.cap b";
+  var SKIP_SEL = "#modelGrid,#modalBody,#peakHeat,#peakTabs,#devCode,#heroCode,#heatHours,#peakRule,.cap b,#langSwitch";
 
   function translateDom() {
     var d = D();
@@ -1258,11 +1255,8 @@
   }
 
   function updateSwitcher() {
-    $$("#langSwitch [data-lang]").forEach(function (b) {
-      var on = b.dataset.lang === LANG;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
+    var sel = $("#langSwitch");
+    if (sel && sel.value !== LANG) sel.value = LANG;
   }
 
   function applyLanguage(lang, opts) {
@@ -1288,12 +1282,11 @@
   }
 
   function initLangSwitch() {
-    var box = $("#langSwitch");
-    if (!box) return;
-    box.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-lang]");
-      if (!b || b.dataset.lang === LANG) return;
-      applyLanguage(b.dataset.lang);
+    var sel = $("#langSwitch");
+    if (!sel) return;
+    sel.value = LANG;
+    sel.addEventListener("change", function () {
+      if (sel.value !== LANG) applyLanguage(sel.value);
     });
   }
 

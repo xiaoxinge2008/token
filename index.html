@@ -48,12 +48,15 @@
       <a class="btn btn-primary" href="#cta">免费接入</a>
     </div>
 
-    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
-      <button type="button" data-lang="zh" class="is-active" aria-pressed="true">中</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false">ES</button>
-      <button type="button" data-lang="ja" aria-pressed="false">日</button>
-    </div>
+    <label class="lang-select" title="Language / 语言">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+      <select id="langSwitch" aria-label="Language">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="ja">日本語</option>
+      </select>
+    </label>
 
     <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
