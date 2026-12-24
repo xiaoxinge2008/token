@@ -116,14 +116,14 @@
       desc: "旗舰 GLM-5.4 擅长复杂编程与长程推理，可用代码生成视频与 3D 模型；5.3-Flash 把单价压到 1/10 并把多模态能力下放。",
       intro: "智谱当前旗舰是 GLM-5.4：Loop Transformer 架构，1M 上下文，输入 ¥8 / 输出 ¥28 每百万 Token，缓存命中 ¥2，擅长复杂编程、长程推理，并能用代码生成视频与 3D 模型，原生接受图片、视频、文件与文本。GLM-5.3-Flash 是原生多模态的轻量档，输入 ¥0.8 / 输出 ¥2.8、缓存命中 ¥0.23，官方称部分能力对齐 Claude Opus 4.8，价格约为其 1/40，适合把多模态能力铺到全量业务。",
       models: [
-        { n: "glm-5.4", t: "旗舰", ctx: "1M", pin: "¥8", pout: "¥28" },
-        { n: "glm-5.3-flash", t: "多模态轻量", ctx: "1M", pin: "¥0.8", pout: "¥2.8" },
+        { n: "glm-5.4", t: "旗舰", ctx: "1M", pin: "¥8", pout: "¥28", rate: 0.45 },
+        { n: "glm-5.3-flash", t: "多模态轻量", ctx: "1M", pin: "¥0.8", pout: "¥2.8", rate: 0.45 },
         { n: "glm-5.3-flashx", t: "多模态", ctx: "1M", pin: "¥2", pout: "¥7" }
       ],
       cap: [["1,500 万", "日请求容量"], ["1.2 亿", "TPM 吞吐"], ["4 万", "RPM 请求速率"], ["1 万", "并发请求"]],
       scenes: ["中文客服与工单", "代码生成视频 / 3D", "表单票据识别", "信创国产化替代"],
-      pin: "¥0.8 起",
-      pout: "¥2.8 起",
+      pin: "¥0.36 起",
+      pout: "¥1.26 起",
       ctx: "1M",
       daily: "1,500 万 / 日"
     },
@@ -141,7 +141,7 @@
       models: [
         { n: "kimi-k3.1-pro", t: "3 万亿参数旗舰", ctx: "1M", pin: "$2", pout: "$10" },
         { n: "kimi-k3.1-pro-highspeed", t: "高速版（约 3×）", ctx: "1M", pin: "$4", pout: "$20" },
-        { n: "kimi-k3", t: "开源旗舰", ctx: "1M", pin: "$3", pout: "$15" }
+        { n: "kimi-k3", t: "开源旗舰", ctx: "1M", pin: "¥20", pout: "¥100", rate: 0.7 }
       ],
       cap: [["2,000 万", "日请求容量"], ["2 亿", "TPM 吞吐"], ["5 万", "RPM 请求速率"], ["1.2 万", "并发请求"]],
       scenes: ["长文档与研报分析", "3D 创作与建模", "金融研究与建模", "复杂问题拆解"],
@@ -254,13 +254,13 @@
       desc: "deepseek-flash 与 deepseek-v4-pro 均为 1M 上下文、384K 输出，空闲时段价格是高峰的一半。",
       intro: "DeepSeek 当前两条线：deepseek-flash（V4.1-Flash-1214）是这套新架构里最小的尺寸，原生多模态视觉理解，1M 上下文、384K 输出，高峰 ¥2 输入 / ¥8 输出，空闲时段降至 ¥1/¥4，缓存命中低至 ¥0.02；deepseek-v4-pro 面向更难的任务，高峰 ¥9/¥27、空闲 ¥4.5/¥13.5。峰谷按北京时间判定：工作日 9–12 点、14–18 点为高峰，其余时段与周末全天按空闲计费，把批量任务挪到夜间是直接的降本手段。",
       models: [
-        { n: "deepseek-flash", t: "原生多模态主力", ctx: "1M", pin: "¥2", pout: "¥8" },
-        { n: "deepseek-v4-pro", t: "复杂任务", ctx: "1M", pin: "¥9", pout: "¥27" }
+        { n: "deepseek-v4.1-flash", t: "原生多模态主力", ctx: "1M", pin: "¥2", pout: "¥8", rate: 0.45 },
+        { n: "deepseek-v4.1-pro", t: "复杂任务", ctx: "1M", pin: "¥9", pout: "¥27", rate: 0.45 }
       ],
       cap: [["5,000 万", "日请求容量"], ["5 亿", "TPM 吞吐"], ["12 万", "RPM 请求速率"], ["3 万", "并发请求"]],
       scenes: ["批量内容生成", "夜间批处理", "代码补全", "数据清洗与抽取"],
-      pin: "¥2 起",
-      pout: "¥8 起",
+      pin: "¥0.9 起",
+      pout: "¥3.6 起",
       ctx: "1M",
       daily: "5,000 万 / 日"
     },
@@ -276,7 +276,8 @@
       desc: "融合文本生成、图片与视频理解及深度思考，兼容 OpenAI 与 Anthropic 两套协议，可开显式缓存。",
       intro: "Qwen4-Max 是通义千问新一代旗舰：MoE 架构，融合文本生成、图片与视频理解与深度思考能力，擅长编程开发、办公、前端设计与复杂智能体任务，单次请求支持 1M 输入。价格 ¥10 输入 / ¥30 输出每百万 Token，缓存命中 ¥0.5，批量推理再打五折；同时兼容 OpenAI Chat Completions、Responses、Anthropic Messages 与 DashScope 四套协议，迁移时不必改写调用层。预览版 qwen4-max-preview 已下线，请求会自动路由到正式版。",
       models: [
-        { n: "qwen4-max", t: "旗舰多模态", ctx: "1M", pin: "¥10", pout: "¥30" }
+        { n: "qwen4-max", t: "旗舰多模态", ctx: "1M", pin: "¥10", pout: "¥30" },
+        { n: "qwen3.8-max", t: "上一代旗舰", ctx: "1M", pin: "¥12", pout: "¥36", rate: 0.85 }
       ],
       cap: [["3,000 万", "日请求容量"], ["3.5 亿", "TPM 吞吐"], ["9 万", "RPM 请求速率"], ["2 万", "并发请求"]],
       scenes: ["前端与全栈开发", "视频内容理解", "复杂 Agent 任务", "办公文档处理"],
@@ -543,6 +544,21 @@
     return String(s).replace(/\s*起\s*$/, "+");
   }
 
+  /* 对外价 = 官网价 × 报价单折扣率（rate 缺省则按官网价） */
+  function pubPrice(str, rate) {
+    var s = String(str);
+    if (!rate) return s;
+    var m = s.match(/^([¥$])(\d+(?:\.\d+)?)(.*)$/);
+    if (!m) return s;
+    var v = Math.round(parseFloat(m[2]) * rate * 1000) / 1000;
+    return m[1] + String(v) + m[3];
+  }
+
+  function rateLabel(rate) {
+    if (!rate) return "—";
+    return LANG === "zh" ? (Math.round(rate * 100) / 10) + " 折" : Math.round(rate * 100) + "%";
+  }
+
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
@@ -729,7 +745,8 @@
     var rows = p.models.map(function (m) {
       return (
         "<tr><td>" + esc(m.n) + "</td><td>" + esc(PR(p, m.t)) + "</td><td>" + esc(m.ctx) +
-        "</td><td>" + esc(L(m.pin)) + "</td><td>" + esc(L(m.pout)) + "</td></tr>"
+        "</td><td>" + esc(L(m.pin)) + " / " + esc(L(m.pout)) +
+        '</td><td class="m-rate">' + rateLabel(m.rate) + '</td><td class="m-pub">' + esc(pubPrice(m.pin, m.rate)) + " / " + esc(pubPrice(m.pout, m.rate)) + "</td></tr>"
       );
     }).join("");
 
@@ -748,8 +765,9 @@
       '<p class="m-intro">' + esc(PT(p, "intro")) + "</p>" +
 
       '<p class="m-sec-title">' + L("代表模型") + "</p>" +
-      '<table class="m-table"><thead><tr><th>' + L("模型 ID") + "</th><th>" + L("定位") + "</th><th>" + L("上下文") + "</th><th>" + L("输入 / 百万") + "</th><th>" + L("输出 / 百万") + "</th></tr></thead>" +
-      "<tbody>" + rows + "</tbody></table>" +
+      '<p class="m-quote-note">' + L("对外价 = 官网价 × 报价单折扣率（2026-12-15）；未标折扣的模型按官网价执行。") + "</p>" +
+      '<div class="m-table-wrap"><table class="m-table"><thead><tr><th>' + L("模型 ID") + "</th><th>" + L("定位") + "</th><th>" + L("上下文") + "</th><th>" + L("官网价") + "</th><th>" + L("折扣") + "</th><th>" + L("对外价") + "</th></tr></thead>" +
+      "<tbody>" + rows + "</tbody></table></div>" +
 
       '<p class="m-sec-title">' + L("服务容量") + "</p>" +
       '<div class="m-cap">' + caps + "</div>" +
@@ -797,20 +815,20 @@
     {
       id: "deepseek-flash",
       name: "DeepSeek V4.1-Flash",
-      inPeak: 2,
-      inOff: 1,
-      outPeak: 8,
-      outOff: 4,
+      inPeak: 0.9,
+      inOff: 0.45,
+      outPeak: 3.6,
+      outOff: 1.8,
       rule: "工作日 9:00–12:00、14:00–18:00 为高峰（北京时间）；其余时段、周末与中国法定节假日全天按空闲计费。",
       peak: function (d, h) { return d < 5 && ((h >= 9 && h < 12) || (h >= 14 && h < 18)); }
     },
     {
       id: "deepseek-v4-pro",
       name: "DeepSeek V4-Pro",
-      inPeak: 9,
-      inOff: 4.5,
-      outPeak: 27,
-      outOff: 13.5,
+      inPeak: 4.05,
+      inOff: 2.025,
+      outPeak: 12.15,
+      outOff: 6.075,
       rule: "与 V4.1-Flash 共用峰谷规则，空闲时段单价为高峰的一半。",
       peak: function (d, h) { return d < 5 && ((h >= 9 && h < 12) || (h >= 14 && h < 18)); }
     },

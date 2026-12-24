@@ -10,6 +10,12 @@ window.TF_I18N.es = {
   counts: { seedTpm: "800 M", gemini: "40 M", rpm: "500 K", video: "3.000" },
   ph: { search: "Buscar modelos, p. ej. kimi, claude, deepseek" },
   ui: {
+    "对外价：按 2026-12-15《枫清模型报价》折扣率执行，对外价 = 官网价 × 折扣率（DeepSeek、GLM 4.5 折，Kimi K3 7 折，Qwen3.8-Max 8.5 折）；未列折扣的模型按官网价。": "Precio público: según la hoja de cotización del 2026-12-15 — precio público = precio oficial × tasa (DeepSeek y GLM al 45 %, Kimi K3 al 70 %, Qwen3.8-Max al 85 %); los modelos no incluidos mantienen el precio oficial.",
+    "官网价": "Precio oficial",
+    "折扣": "Descuento",
+    "对外价": "Precio público",
+    "对外价 = 官网价 × 报价单折扣率（2026-12-15）；未标折扣的模型按官网价执行。": "Precio público = precio oficial × descuento de la hoja de cotización (cotización 2026-12-15); los modelos sin descuento se facturan al precio oficial.",
+    "上一代旗舰": "Insignia gen. anterior",
     "见官网": "ver web oficial",
     "8 亿": "800 M",
     "你好，介绍一下自己": "Hola, preséntate",
@@ -352,7 +358,7 @@ window.TF_I18N.es = {
       desc: "Qwen4-Max es el nuevo insignia MoE multimodal: ¥10/¥30 con caché a ¥0,50.",
       intro: "Qwen4-Max es el nuevo insignia de Tongyi Qianwen: arquitectura MoE que fusiona generación de texto, comprensión de imagen y vídeo y pensamiento profundo, fuerte en código, oficina, diseño front-end y agentes complejos, con hasta 1 M de entrada por petición. Cuesta ¥10 entrada / ¥30 salida por millón (¥0,50 caché; batch al 50 %) y habla Chat Completions, Responses, Anthropic Messages y DashScope a la vez.",
       scenes: ["Desarrollo front-end y full-stack", "Comprensión de vídeo", "Tareas agénticas complejas", "Documentos de oficina"],
-      roles: { "旗舰多模态": "Insignia multimodal" }
+      roles: { "旗舰多模态": "Insignia multimodal", "上一代旗舰": "Insignia de generación anterior" }
     },
     seed: {
       org: "ByteDance · China",

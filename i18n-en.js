@@ -10,6 +10,12 @@ window.TF_I18N.en = {
   counts: { seedTpm: "800M", gemini: "40M", rpm: "500K", video: "3,000" },
   ph: { search: "Search models, e.g. kimi, claude, deepseek" },
   ui: {
+    "对外价：按 2026-12-15《枫清模型报价》折扣率执行，对外价 = 官网价 × 折扣率（DeepSeek、GLM 4.5 折，Kimi K3 7 折，Qwen3.8-Max 8.5 折）；未列折扣的模型按官网价。": "Public price: per the 2026-12-15 quote-sheet discount — public price = official price × rate (DeepSeek and GLM at 45%, Kimi K3 at 70%, Qwen3.8-Max at 85%); models not listed keep the official price.",
+    "官网价": "Official price",
+    "折扣": "Discount",
+    "对外价": "Public price",
+    "对外价 = 官网价 × 报价单折扣率（2026-12-15）；未标折扣的模型按官网价执行。": "Public price = official price × quote-sheet discount (2026-12-15 quote); models without a discount are billed at the official price.",
+    "上一代旗舰": "Previous-gen flagship",
     "见官网": "see vendor site",
     "8 亿": "800M",
     "你好，介绍一下自己": "Hello, introduce yourself",
@@ -352,7 +358,7 @@ window.TF_I18N.en = {
       desc: "Qwen4-Max is the new flagship MoE multimodal model: ¥10/¥30 with ¥0.50 cache hits.",
       intro: "Qwen4-Max is Tongyi Qianwen's new flagship: an MoE architecture fusing text generation, image and video understanding and deep thinking, strong at coding, office work, front-end design and complex agent tasks, with up to 1M input per request. Pricing is ¥10 input / ¥30 output per million tokens (¥0.50 cache hits; batch inference at 50%). It speaks OpenAI Chat Completions, Responses, Anthropic Messages and DashScope simultaneously, so migration needs no rewrite. The preview qwen4-max-preview is retired and requests route to the GA model.",
       scenes: ["Front-end & full-stack dev", "Video understanding", "Complex agent tasks", "Office documents"],
-      roles: { "旗舰多模态": "Flagship multimodal" }
+      roles: { "旗舰多模态": "Flagship multimodal", "上一代旗舰": "Previous-gen flagship" }
     },
     seed: {
       org: "ByteDance · China",
