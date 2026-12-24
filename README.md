@@ -22,7 +22,7 @@ tokenflow/
 | --- | --- |
 | 顶部公告 + 导航 | 新模型上线与赠额提示，滚动吸顶，移动端汉堡菜单 |
 | Hero | 主标题、四个关键指标、可切换模型的 cURL 示例卡 |
-| 模型矩阵 | 16 家厂商，版本与价格为 2026 年 12 月官方口径：国际 3（Claude Fable 5.2/Opus 5.5/Sonnet 5.5、GPT‑6.2 Astra/Sol、Gemini 4 Carbon/Neon/Hydrogen）、国产六小龙 6（智谱 GLM‑5.4、Kimi K3.1 Pro、MiniMax M4、阶跃 Step 5、百川 M3‑Plus、文心 ERNIE‑5.5 Flash）、国产其他 7（DeepSeek V4.1 Flash、通义 Qwen4‑Max、豆包 Seed Evolving、混元 Hy4、星火 X2.6、天工 SkyClaw v1.0、商汤 V6.5）。支持分组筛选 + 关键词搜索，可打开详情弹窗查看简介、代表模型表、服务容量与适用场景 |
+| 模型矩阵 | 16 家厂商，版本与价格为 **2026-12-24** 官网口径（每日核价，`app.js` 顶部 `PRICE_DATE` 控制日期；每张卡带报价日角标，弹窗带官方价目页链接）：国际 3（Claude Fable 5.2/Opus 5.6/Sonnet 5.6、GPT‑6.2 Astra/Sol、Gemini 4 Carbon/Neon/Hydrogen）、国产六小龙 6（智谱 GLM‑5.4 / 5.3‑FlashX、Kimi K3.1 Pro、MiniMax M4 / M4‑Highspeed、阶跃 Step 5、百川 M3‑Plus、文心 ERNIE‑5.5 Flash）、国产其他 7（DeepSeek V4.1 Flash、通义 Qwen4‑Max、豆包 Seed Evolving / 2.2‑turbo、混元 Hy4、星火 X2.6、天工 SkyClaw v1.0、商汤 V6.5）。支持分组筛选 + 关键词搜索，可打开详情弹窗查看简介、代表模型表、服务容量与适用场景 |
 | 平台架构 | 三层示意：调用方 → 聚流网关（鉴权 / 路由 / 限流 / 缓存 / 计量 / 追踪）→ 供应渠道 |
 | 核心能力 | 协议兼容、路由与故障切换、用量核算、密钥额度、可观测性、数据合规 |
 | 服务容量 | 数字计数动画 + 代表模型 TPM 对比条形图 |

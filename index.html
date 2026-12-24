@@ -13,7 +13,7 @@
 <!-- 顶部公告 -->
 <div class="topbar">
   <div class="wrap topbar-in">
-    <p><span class="dot"></span>GPT-6.2 Astra / Sol 与 Claude Fable 5.2 已上线 · 新用户注册即赠 500 万 Token</p>
+    <p><span class="dot"></span>每日核价：今日报价单（2026-12-24）已按 16 家官网更新 · 新用户注册即赠 500 万 Token</p>
     <a href="#pricing">领取额度 <span aria-hidden="true">→</span></a>
   </div>
 </div>
@@ -139,15 +139,18 @@
         <button class="tab" data-filter="tiger" role="tab" aria-selected="false">国产六小龙 <span>6</span></button>
         <button class="tab" data-filter="cn" role="tab" aria-selected="false">国产其他 <span>7</span></button>
       </div>
-      <label class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-        <input type="search" id="modelSearch" placeholder="搜索模型，如 kimi、claude、deepseek" aria-label="搜索模型" />
-      </label>
+      <div class="toolbar-right">
+        <span class="price-stamp" title="每日按各厂商官网公示价核对"><i></i>官方报价单 · <b id="priceDate">2026-12-24</b></span>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input type="search" id="modelSearch" placeholder="搜索模型，如 kimi、claude、deepseek" aria-label="搜索模型" />
+        </label>
+      </div>
     </div>
 
     <div class="model-grid" id="modelGrid"></div>
     <p class="foot-note">
-      价格口径：取自各厂商官方公开价目页（更新于 2026 年 12 月），国际模型为 USD、国产模型为 CNY，均按每百万 Token 计；
+      价格口径：每日按各厂商官网公示价核对（本页更新于 2026-12-24），国际模型为 USD、国产模型为 CNY，均按每百万 Token 计；
       含峰谷或阶梯定价的取标价 / 高峰价（如 DeepSeek、文心空闲时段约为标价五折，混元、星火活动期另有折扣）。
       另：原「六小虎」中的零一万物已于 2026 年 9 月停止公开 API 服务，故以文心（ERNIE）补位，实际单价以控制台实时报价为准。
     </p>
@@ -318,7 +321,7 @@
       <div class="bar-row"><span class="bar-name">Gemini 4</span><div class="bar-track"><i style="--w:50%"></i></div><span class="bar-val">4.0</span></div>
       <div class="bar-row"><span class="bar-name">GPT-6.2</span><div class="bar-track"><i style="--w:38%"></i></div><span class="bar-val">3.0</span></div>
       <div class="bar-row"><span class="bar-name">GLM-5.4</span><div class="bar-track"><i style="--w:31%"></i></div><span class="bar-val">2.5</span></div>
-      <div class="bar-row"><span class="bar-name">Claude Sonnet 5.5</span><div class="bar-track"><i style="--w:25%"></i></div><span class="bar-val">2.0</span></div>
+      <div class="bar-row"><span class="bar-name">Claude Sonnet 5.6</span><div class="bar-track"><i style="--w:25%"></i></div><span class="bar-val">2.0</span></div>
       <div class="bar-row"><span class="bar-name">MiniMax M4</span><div class="bar-track"><i style="--w:19%"></i></div><span class="bar-val">1.5</span></div>
     </div>
     <p class="foot-note">容量指标源于平台与服务方的联合验证，未做独立审计；实际可用量受区域、版本、时段与任务类型影响，以约定口径的运行记录与压测报告确认为准。</p>
@@ -402,7 +405,7 @@
     <div class="dev-aside">
       <div class="mini-card">
         <h4>模型命名规则</h4>
-        <p>统一为 <code>厂商-系列-版本</code>，如 <code>claude-sonnet-5-5</code>、<code>glm-5.4</code>、<code>kimi-k3.1-pro</code>。别名映射支持私有命名。</p>
+        <p>统一为 <code>厂商-系列-版本</code>，如 <code>claude-sonnet-5-6</code>、<code>glm-5.4</code>、<code>kimi-k3.1-pro</code>。别名映射支持私有命名。</p>
       </div>
       <div class="mini-card">
         <h4>兼容与迁移</h4>

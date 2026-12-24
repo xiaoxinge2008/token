@@ -7,6 +7,29 @@
   /* ---------------------------------------------------------
      1. 模型数据（示例口径，实际以控制台报价为准）
      --------------------------------------------------------- */
+  /* 报价单日期：每日按各厂商官网公示价核对后更新此日期 */
+  var PRICE_DATE = "2026-12-24";
+
+  /* 各厂商官方价目页 */
+  var PRICE_SRC = {
+    claude: "https://platform.claude.com/docs/en/about-claude/pricing",
+    gpt: "https://developers.openai.com/api/docs/pricing",
+    gemini: "https://ai.google.dev/gemini-api/docs/pricing",
+    glm: "https://www.bigmodel.cn/pricing",
+    kimi: "https://platform.kimi.com/docs/pricing/chat",
+    minimax: "https://platform.minimax.cn/docs/pricing/overview",
+    stepfun: "https://platform.stepfun.com/docs/zh/guides/pricing/details",
+    baichuan: "https://platform.baichuan-ai.com/prices",
+    ernie: "https://cloud.baidu.com/doc/qianfan/s/wmh4sv6ya",
+    deepseek: "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    qwen: "https://help.aliyun.com/zh/model-studio/qwen4-max",
+    seed: "https://ai.volcengine.com/model",
+    hunyuan: "https://cloud.tencent.com/document/product/1823/130055",
+    spark: "https://www.xfyun.cn/activities/promotion",
+    skywork: "https://www.tiangong.cn/",
+    sensenova: "https://www.sensecore.cn/help/docs/model-as-a-service/nova/pricing"
+  };
+
   var PROVIDERS = [
     /* ---------------- 国际模型 ---------------- */
     {
@@ -19,12 +42,12 @@
       c2: "#f5b98f",
       tags: ["1M 上下文", "Agent", "深度推理"],
       short: "Fable / Opus / Sonnet / Haiku 四档全线 1M 上下文，长程 Agent 与代码能力仍是标杆。",
-      desc: "Fable 5.2 负责最难的长程推理，Opus 5.5 是长程编码主力，Sonnet 5.5 兼顾速度与智能，Haiku 5.5 承接高并发轻任务。四档统一 1M 上下文、128K 输出。",
-      intro: "Claude 当前为 Fable、Opus、Sonnet、Haiku 四档产品线，全部支持 1M Token 上下文与 128K 单次输出，文本与图像输入、工具调用为标配。Fable 5.2 面向需要长程自主规划的高难度任务（$8/$40 每百万 Token）；Opus 5.5 是长程 Agentic 编码与知识工作的默认选择（$4/$20）；Sonnet 5.5 在速度与智能之间取平衡（$2/$10），适合线上主力；Haiku 5.5 面向分类、抽取、路由等高频低延迟场景，100K 以内提示词输入仅 $0.10。同一套提示与工具协议在四档之间通用，便于按环节降档控成本。",
+      desc: "Fable 5.2 负责最难的长程推理，Opus 5.6 是长程编码主力，Sonnet 5.6 兼顾速度与智能，Haiku 5.5 承接高并发轻任务。四档统一 1M 上下文、128K 输出。",
+      intro: "Claude 当前为 Fable、Opus、Sonnet、Haiku 四档产品线，全部支持 1M Token 上下文与 128K 单次输出，文本与图像输入、工具调用为标配。Fable 5.2 面向需要长程自主规划的高难度任务（$8/$40 每百万 Token）；Opus 5.6 是长程 Agentic 编码与知识工作的默认选择（$4/$20）；Sonnet 5.6 在速度与智能之间取平衡（$2/$10），适合线上主力；Haiku 5.5 面向分类、抽取、路由等高频低延迟场景，100K 以内提示词输入仅 $0.10。同一套提示与工具协议在四档之间通用，便于按环节降档控成本。",
       models: [
         { n: "claude-fable-5-2", t: "长程推理旗舰", ctx: "1M", pin: "$8", pout: "$40" },
-        { n: "claude-opus-5-5", t: "长程编码与知识工作", ctx: "1M", pin: "$4", pout: "$20" },
-        { n: "claude-sonnet-5-5", t: "速度与智能平衡", ctx: "1M", pin: "$2", pout: "$10" },
+        { n: "claude-opus-5-6", t: "长程编码与知识工作", ctx: "1M", pin: "$4", pout: "$20" },
+        { n: "claude-sonnet-5-6", t: "速度与智能平衡", ctx: "1M", pin: "$2", pout: "$10" },
         { n: "claude-haiku-5-5", t: "高并发轻任务", ctx: "1M", pin: "$0.10", pout: "$0.50" }
       ],
       cap: [["2,000 万", "日请求容量"], ["2 亿", "TPM 吞吐"], ["5 万", "RPM 请求速率"], ["1 万", "并发请求"]],
@@ -98,7 +121,8 @@
       intro: "智谱当前旗舰是 GLM-5.4：Loop Transformer 架构，1M 上下文，输入 ¥8 / 输出 ¥28 每百万 Token，缓存命中 ¥2，擅长复杂编程、长程推理，并能用代码生成视频与 3D 模型，原生接受图片、视频、文件与文本。GLM-5.3-Flash 是原生多模态的轻量档，输入 ¥0.8 / 输出 ¥2.8、缓存命中 ¥0.23，官方称部分能力对齐 Claude Opus 4.8，价格约为其 1/40，适合把多模态能力铺到全量业务。",
       models: [
         { n: "glm-5.4", t: "旗舰", ctx: "1M", pin: "¥8", pout: "¥28" },
-        { n: "glm-5.3-flash", t: "多模态轻量", ctx: "1M", pin: "¥0.8", pout: "¥2.8" }
+        { n: "glm-5.3-flash", t: "多模态轻量", ctx: "1M", pin: "¥0.8", pout: "¥2.8" },
+        { n: "glm-5.3-flashx", t: "多模态", ctx: "1M", pin: "¥2", pout: "¥7" }
       ],
       cap: [["1,500 万", "日请求容量"], ["1.2 亿", "TPM 吞吐"], ["4 万", "RPM 请求速率"], ["1 万", "并发请求"]],
       scenes: ["中文客服与工单", "代码生成视频 / 3D", "表单票据识别", "信创国产化替代"],
@@ -118,7 +142,7 @@
       tags: ["3 万亿参数", "1M 上下文", "原生视觉"],
       short: "K3.1 Pro 是 3 万亿参数旗舰，1M 上下文、原生视觉，$2/$10 与 Claude Sonnet 同价。",
       desc: "K3.1 Pro 主打代码、3D 创作与金融建模；Highspeed 版约 3 倍速、价格翻倍；K2 系列将于 12 月底下线。",
-      intro: "Kimi 当前旗舰是 K3.1 Pro：3 万亿级参数、原生支持视觉理解、104 万 Token 上下文，在代码、3D 创作、金融研究与建模上提升明显，价格 $2 输入 / $10 输出每百万 Token，缓存命中 $0.20。需要更低延迟时可选 K3.1 Pro Highspeed（约 3 倍速，$4/$20）。上一代 K3 是 2.8 万亿参数的开源旗舰，仍以 $3/$15 提供服务。K2 系列自 2026 年 10 月起停止向新用户开放，12 月底全线下线，建议提前迁移。",
+      intro: "Kimi 当前旗舰是 K3.1 Pro：3 万亿级参数、原生支持视觉理解、104 万 Token 上下文，在代码、3D 创作、金融研究与建模上提升明显，价格 $2 输入 / $10 输出每百万 Token，缓存命中 $0.20。需要更低延迟时可选 K3.1 Pro Highspeed（约 3 倍速，$4/$20）。上一代 K3 是 2.8 万亿参数的开源旗舰，仍以 $3/$15 提供服务。K2 系列自 2026 年 10 月起停止向新用户开放，12 月底全线下线，建议提前迁移。12 月新公布的 K3.2 Flash（输入 ¥2 / 输出 ¥8、缓存命中 ¥0.04、1M 上下文、原生图片与视频输入）暂未上线 API 开放平台，需联系销售采购。",
       models: [
         { n: "kimi-k3.1-pro", t: "3 万亿参数旗舰", ctx: "1M", pin: "$2", pout: "$10" },
         { n: "kimi-k3.1-pro-highspeed", t: "高速版（约 3×）", ctx: "1M", pin: "$4", pout: "$20" },
@@ -145,6 +169,7 @@
       intro: "MiniMax-M4 是当前旗舰：2.74 万亿总参数、单 Token 激活 66B，1M 上下文，原生多模态，覆盖编程、专业知识、芯片设计、金融商业、3D/游戏/视频设计与 Computer Use，在 12 月的国产评测中与 Kimi K3.1 Pro 并列第一梯队，而每题成本约为其一半。价格 ¥5 输入 / ¥20 输出每百万 Token，缓存读取 ¥0.30，可用 effort 参数调思考深度。轻量档 M3.1-Flash（¥1/¥4）承接高频编码与抽取任务，语音、音乐、视频模型按各自产品线计费。",
       models: [
         { n: "MiniMax-M4", t: "原生多模态旗舰", ctx: "1M", pin: "¥5", pout: "¥20" },
+        { n: "MiniMax-M4-Highspeed", t: "高速版", ctx: "1M", pin: "¥10", pout: "¥40" },
         { n: "MiniMax-M3.1-Flash", t: "编码 / 抽取 Flash", ctx: "1M", pin: "¥1", pout: "¥4" }
       ],
       cap: [["1,200 万", "日请求容量"], ["1 亿", "TPM 吞吐"], ["3 万", "RPM 请求速率"], ["8,000", "并发请求"]],
@@ -219,8 +244,8 @@
       ],
       cap: [["1,200 万", "日请求容量"], ["1 亿", "TPM 吞吐"], ["3 万", "RPM 请求速率"], ["8,000", "并发请求"]],
       scenes: ["编程与 3D 建模", "知识工作与深度研究", "夜间批量推理", "联网搜索问答"],
-      pin: "¥1 起",
-      pout: "¥4 起",
+      pin: "¥2 起",
+      pout: "¥8 起",
       ctx: "1M",
       daily: "1,200 万 / 日"
     },
@@ -237,7 +262,7 @@
       tags: ["1M 上下文", "峰谷计费", "高吞吐"],
       short: "V4.1-Flash 原生多模态、1M 上下文，空闲时段输入只要 ¥1。",
       desc: "deepseek-flash 与 deepseek-v4-pro 均为 1M 上下文、384K 输出，空闲时段价格是高峰的一半。",
-      intro: "DeepSeek 当前两条线：deepseek-flash（V4.1-Flash-1017）是这套新架构里最小的尺寸，原生多模态视觉理解，1M 上下文、384K 输出，高峰 ¥2 输入 / ¥8 输出，空闲时段降至 ¥1/¥4，缓存命中低至 ¥0.02；deepseek-v4-pro 面向更难的任务，高峰 ¥9/¥27、空闲 ¥4.5/¥13.5。峰谷按北京时间判定：工作日 9–12 点、14–18 点为高峰，其余时段与周末全天按空闲计费，把批量任务挪到夜间是直接的降本手段。",
+      intro: "DeepSeek 当前两条线：deepseek-flash（V4.1-Flash-1214）是这套新架构里最小的尺寸，原生多模态视觉理解，1M 上下文、384K 输出，高峰 ¥2 输入 / ¥8 输出，空闲时段降至 ¥1/¥4，缓存命中低至 ¥0.02；deepseek-v4-pro 面向更难的任务，高峰 ¥9/¥27、空闲 ¥4.5/¥13.5。峰谷按北京时间判定：工作日 9–12 点、14–18 点为高峰，其余时段与周末全天按空闲计费，把批量任务挪到夜间是直接的降本手段。",
       models: [
         { n: "deepseek-flash", t: "原生多模态主力", ctx: "1M", pin: "¥2", pout: "¥8" },
         { n: "deepseek-v4-pro", t: "复杂任务", ctx: "1M", pin: "¥9", pout: "¥27" }
@@ -281,12 +306,11 @@
       c2: "#06b6d4",
       tags: ["1024K 上下文", "全模态", "超大规模"],
       short: "Doubao-Seed-Evolving 是持续升级的 Coding & Agent 模型，1024K 上下文 ¥6/¥30。",
-      desc: "Seed 2.1 分 pro / turbo 两档，2.0-lite 原生统一音视图文理解；配合 Seedream 与 Seedance 覆盖图像视频生产。",
-      intro: "豆包 Seed 用「持续升级」的方式维护主模型：doubao-seed-evolving 是当前 Coding & Agent 主力，1024K 上下文、最大 256K 输出，输入 ¥6 / 输出 ¥30 每百万 Token。同代还有 Seed-2.1-pro（生产级，256K，¥6/¥30）与 Seed-2.1-turbo（效果与成本均衡，¥3/¥15）。Seed-2.0-lite 是首款全模态理解模型，音视图文统一理解，按输入长度分档计费（¥0.6–1.8 / ¥3.6–10.8）。多模态侧 Seedream 负责图像、Seedance 负责视频，按张或按秒单独计费。",
+      desc: "主模型改为持续升级的 Doubao-Seed-Evolving，12 月 24 日已降价到 ¥3/¥15；2.2-turbo 同价，2.0-lite 统一音视图文理解只要 ¥0.6 起。",
+      intro: "豆包 Seed 用「持续升级」的方式维护主模型：doubao-seed-evolving 是当前 Coding & Agent 主力，1024K 上下文、最大 256K 输出，12 月 24 日调价后输入 ¥3 / 输出 ¥15 每百万 Token（原 ¥6/¥30），缓存命中 ¥0.15。同代还有 Seed-2.2-turbo（效果与成本均衡，¥3/¥15，音频输入另计）。Seed-2.0-lite 是首款全模态理解模型，音视图文统一理解，按输入长度分档计费（¥0.6–1.8 / ¥3.6–10.8）。多模态侧 Seedream 负责图像、Seedance 负责视频，按张或按秒单独计费。",
       models: [
-        { n: "doubao-seed-evolving", t: "Coding & Agent", ctx: "1024K", pin: "¥6", pout: "¥30" },
-        { n: "doubao-seed-2.1-pro", t: "生产级旗舰", ctx: "256K", pin: "¥6", pout: "¥30" },
-        { n: "doubao-seed-2.1-turbo", t: "均衡款", ctx: "256K", pin: "¥3", pout: "¥15" },
+        { n: "doubao-seed-evolving", t: "Coding & Agent", ctx: "1024K", pin: "¥3", pout: "¥15" },
+        { n: "doubao-seed-2.2-turbo", t: "均衡款", ctx: "256K", pin: "¥3", pout: "¥15" },
         { n: "doubao-seed-2.0-lite", t: "全模态理解", ctx: "256K", pin: "¥0.6", pout: "¥3.6" }
       ],
       cap: [["8,000 万", "日请求容量"], ["8 亿", "TPM 吞吐"], ["20 万", "RPM 请求速率"], ["5 万", "并发请求"]],
@@ -306,16 +330,15 @@
       c2: "#6366f1",
       tags: ["Hy4", "限时五折", "3D 生成"],
       short: "Hy4 目录价 ¥6/¥18，12 月 31 日前按五折结算，实际 ¥3/¥9。",
-      desc: "Hy4 与 Hy4 flash 分档覆盖旗舰与轻量，配合混元 3D 与图像生成，做游戏美术与工业展示比较顺手。",
-      intro: "混元当前主力是 2026 年 11 月发布的 Hy4 系列：目录价 ¥6 输入 / ¥18 输出每百万 Token，自发布起至 12 月 31 日 23:59 按 50% 结算，实际单价 ¥3/¥9；同代 Hy4 flash 面向更轻的负载。腾讯云侧的 TokenHub 还接入了 DeepSeek 等模型并按峰谷计费。混元 3D 与图像生成是差异化能力，适合游戏美术、电商商品展示与工业仿真。",
+      desc: "Hy4 目录价 ¥6/¥18，12 月 31 日前按五折结算；配合混元 3D 与图像生成，做游戏美术与工业展示比较顺手。",
+      intro: "混元当前主力是 2026 年 11 月发布的 Hy4 系列：目录价 ¥6 输入 / ¥18 输出每百万 Token，自发布起至 12 月 31 日 23:59 按 50% 结算，实际单价 ¥3/¥9（折扣到期后恢复目录价）。腾讯云侧的 TokenHub 还接入了 DeepSeek 等模型并按峰谷计费。混元 3D 与图像生成是差异化能力，适合游戏美术、电商商品展示与工业仿真。",
       models: [
-        { n: "hy4", t: "旗舰", ctx: "256K", pin: "¥6", pout: "¥18" },
-        { n: "hy4-flash", t: "轻量档", ctx: "256K", pin: "¥3", pout: "¥9" }
+        { n: "hy4", t: "旗舰", ctx: "256K", pin: "¥6", pout: "¥18" }
       ],
       cap: [["2,000 万", "日请求容量"], ["2 亿", "TPM 吞吐"], ["6 万", "RPM 请求速率"], ["1.5 万", "并发请求"]],
       scenes: ["游戏美术资产", "电商商品 3D 展示", "企业微信智能助手", "工业仿真建模"],
-      pin: "¥3 起",
-      pout: "¥9 起",
+      pin: "¥6 起",
+      pout: "¥18 起",
       ctx: "256K",
       daily: "2,000 万 / 日"
     },
@@ -457,7 +480,7 @@
   /* ---------------------------------------------------------
      3. Hero 代码块
      --------------------------------------------------------- */
-  var HERO_MODELS = ["claude-sonnet-5-5", "gpt-6.2-astra", "gemini-4-carbon", "glm-5.4", "kimi-k3.1-pro", "deepseek-flash"];
+  var HERO_MODELS = ["claude-sonnet-5-6", "gpt-6.2-astra", "gemini-4-carbon", "glm-5.4", "kimi-k3.1-pro", "deepseek-flash"];
   var heroModel = HERO_MODELS[0];
 
   function heroSource(model) {
@@ -520,7 +543,10 @@
           "<div><dt>上下文</dt><dd>" + esc(p.ctx) + "</dd></div>" +
           "<div><dt>日请求容量</dt><dd>" + esc(p.daily) + "</dd></div>" +
         "</dl>" +
-        '<button class="mcard-more" data-open="' + p.id + '">查看详解 <span aria-hidden="true">→</span></button>' +
+        '<div class="mcard-foot">' +
+          '<button class="mcard-more" data-open="' + p.id + '">查看详解 <span aria-hidden="true">→</span></button>' +
+          '<span class="mcard-date">' + PRICE_DATE.slice(5) + ' 报价</span>' +
+        "</div>" +
       "</article>"
     );
   }
@@ -611,7 +637,8 @@
         '<a class="btn btn-primary" href="#cta">用该模型创建密钥</a>' +
         '<a class="btn btn-outline" href="#dev">查看接入文档</a>' +
       "</div>" +
-      '<p class="m-note">价格取自各厂商官方公开价目（2026 年 12 月）：国际模型以 USD、国产模型以 CNY 计，均为每百万 Token 单价；含峰谷或阶梯定价的取标价 / 高峰价。容量为独立口径、非同时叠加，实际以控制台实时报价与合同为准。模型名称与商标归各自权利人所有。</p>'
+      '<p class="m-src-line">报价单日期 <b>' + PRICE_DATE + '</b> · <a href="' + (PRICE_SRC[p.id] || "#") + '" target="_blank" rel="noopener">核对官方价目页 ↗</a></p>' +
+      '<p class="m-note">价格取自各厂商官方公开价目（' + PRICE_DATE + ' 核对于官网）：国际模型以 USD、国产模型以 CNY 计，均为每百万 Token 单价；含峰谷或阶梯定价的取标价 / 高峰价。容量为独立口径、非同时叠加，实际以控制台实时报价与合同为准。模型名称与商标归各自权利人所有。</p>'
     );
   }
 
@@ -779,7 +806,7 @@
       ")",
       "",
       "resp = client.chat.completions.create(",
-      '    model="claude-sonnet-5-5",        # 换成 glm-5.4 / kimi-k3.1-pro 即可',
+      '    model="claude-sonnet-5-6",        # 换成 glm-5.4 / kimi-k3.1-pro 即可',
       '    messages=[{"role": "user", "content": "用三句话解释模型路由"}],',
       "    temperature=0.7,",
       ")",
@@ -1019,6 +1046,8 @@
      11. 初始化
      --------------------------------------------------------- */
   function boot() {
+    var pd = $("#priceDate");
+    if (pd) pd.textContent = PRICE_DATE;
     initLogos();
     initHeroModels();
     initModelTabs();
