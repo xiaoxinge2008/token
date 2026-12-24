@@ -8,8 +8,8 @@
  *   - Kimi       https://platform.kimi.com/docs/pricing/chat               （价格表以 JS 行数据内嵌，按行正则解析）
  *   - 通义千问   https://help.aliyun.com/zh/model-studio/qwen3-8-max 等     （HTML 表格，按单元格解析）
  *
- * 行为：命中严格正则才更新 prices.json 的 official；未命中保留上次已核对值并在 sources 里记明原因；
- *      无论是否变化都把 checkedAt 更新为当天（北京时间）。
+ * 行为：命中严格正则才更新 official；未命中保留上次已核对值并在 sources 里记明原因；
+ *      只有官方价真的发生变化时才写 prices.json（并更新 checkedAt），否则文件保持不动，不产生提交。
  *
  * 运行：bun scripts/check-prices.mjs
  */
@@ -152,17 +152,24 @@ const sources = [];
 for (const [name, fn] of checks) {
   try {
     const r = await fn();
-    sources.push({ name, at: new Date().toISOString(), ...r });
+    sources.push({ name, url: r.url, ok: !!r.ok, changed: !!r.changed, ...(r.reason ? { reason: r.reason } : {}) });
     console.log(`[${name}] ok=${r.ok} changed=${!!r.changed}${r.reason ? " · " + r.reason : ""}`);
   } catch (e) {
-    sources.push({ name, at: new Date().toISOString(), ok: false, changed: false, reason: String(e && e.message || e) });
+    sources.push({ name, ok: false, changed: false, reason: String(e && e.message || e) });
     console.log(`[${name}] failed: ${e && e.message}`);
   }
+}
+
+/* 只有官方价真的发生变化时才写文件、更新 checkedAt；否则保持 prices.json 不动，
+   工作流里的 git diff 为空 → 不会产生提交（避免每天为时间戳产生一条机器人提交）。 */
+if (!changes.length) {
+  console.log("no official price change — prices.json untouched");
+  process.exit(0);
 }
 
 const bj = new Date(Date.now() + 8 * 3600 * 1000);
 data.checkedAt = bj.toISOString().slice(0, 10);
 data.sources = sources;
 
-writeFileSync(file, JSON.stringify(data, null, 2) + "\n", "utf8");
-console.log("checkedAt ->", data.checkedAt, "| changed models:", changes.length ? JSON.stringify(changes) : "none");
+writeFileSync(file, JSON.stringify(data, null, 2) + String.fromCharCode(10), "utf8");
+console.log("prices changed ->", JSON.stringify(changes), "| checkedAt ->", data.checkedAt);

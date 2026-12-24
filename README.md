@@ -26,7 +26,7 @@ tokenflow/
 
 - `prices.json`：各模型**官方价**、折扣率与最后核对日期（`checkedAt`）；页面启动时 `fetch('prices.json', {cache:'no-store'})` 实时拉取并合并（`app.js` 的 `loadLivePrices / applyLivePrices`），拉不到时回退到内嵌数据
 - `scripts/check-prices.mjs`：**四家官网都有真实解析器**，命中即自动改价——DeepSeek（服务端渲染价格表）、智谱 `docs.bigmodel.cn`（「最新模型」表）、Kimi（价格表内嵌 JS 行，按行正则）、通义千问（阿里云帮助中心 HTML 表格，两种形态）；未命中保留上次值并在 `sources` 记录原因
-- `.github/workflows/update-prices.yml`：每天 08:30（北京时间）自动跑一次核对脚本，有变化就提交，无变化也会更新 `checkedAt`
+- `.github/workflows/update-prices.yml`：每天 08:30（北京时间）自动跑一次核对脚本；**只有官方价真的变了才写 `prices.json` 并提交**（无变化时文件不动、不产生 commit），`checkedAt` 即最近一次变价日期
 - 展示：卡片同时给出「官网价」与「最低折扣价（含折扣标签）」，详情弹窗为「官网价 | 折扣 | 对外价」三列
 - Kimi 官方价按官网人民币口径：K3.1 Pro ¥13/¥68、Highspeed ¥26/¥136、K3 ¥20/¥100（7 折对外 ¥14/¥70）
 

@@ -10,6 +10,7 @@ window.TF_I18N.en = {
   counts: { seedTpm: "800M", gemini: "40M", rpm: "500K", video: "3,000" },
   ph: { search: "Search models, e.g. kimi, claude, deepseek" },
   ui: {
+    "官方报价单 · 每日 08:30 核价 · 价格更新于": "Official rate sheet · checked daily 08:30 · prices updated ",
     "🎄 2026 圣诞季 · 每日核价：官方报价单已按 16 家官网更新 · 新用户注册即赠 500 万 Token": "🎄 Christmas 2026 · Daily price check: the official rate sheet is refreshed from 16 vendor sites · New users get 5M tokens free",
     "🎄 2026 圣诞限定 · 全线模型低至 4.5 折": "🎄 2026 Holiday offer · selected models from 45% of list price",
     "官方报价单 · 每日更新 ·": "Official rate sheet · daily update · ",
@@ -58,7 +59,7 @@ window.TF_I18N.en = {
     "国产六小龙": "Six Dragons",
     "国产其他": "Other CN",
     "官方报价单 ·": "Official rate sheet · ",
-    "价格口径：每日按各厂商官网公示价核对（本页更新于 2026-12-24），国际模型为 USD、国产模型为 CNY，均按每百万 Token 计； 含峰谷或阶梯定价的取标价 / 高峰价（如 DeepSeek、文心空闲时段约为标价五折，混元、星火活动期另有折扣）。 另：原「六小虎」中的零一万物已于 2026 年 9 月停止公开 API 服务，故以文心（ERNIE）补位，实际单价以控制台实时报价为准。": "Pricing basis: checked daily against each vendor's official price page (this page updated 2026-12-24). International models in USD, Chinese models in CNY, all per million tokens. Where peak/off-peak or tiered pricing applies we show list/peak (DeepSeek and ERNIE off-peak is about 50% off list; Hunyuan and Spark run periodic discounts). Note: 01.AI (formerly one of the Six Tigers) shut down its public API in September 2026, so ERNIE takes its slot. Actual rates follow the live console.",
+    "价格口径：每日按各厂商官网公示价核对，国际模型为 USD、国产模型为 CNY，均按每百万 Token 计； 含峰谷或阶梯定价的取标价 / 高峰价（如 DeepSeek、文心空闲时段约为标价五折，混元、星火活动期另有折扣）。 另：原「六小虎」中的零一万物已于 2026 年 9 月停止公开 API 服务，故以文心（ERNIE）补位，实际单价以控制台实时报价为准。": "Pricing basis: checked daily against each vendor's official price page. International models in USD, Chinese models in CNY, all per million tokens. Where peak/off-peak or tiered pricing applies we show list/peak (DeepSeek and ERNIE off-peak is about 50% off list; Hunyuan and Spark run periodic discounts). Note: 01.AI (formerly one of the Six Tigers) shut down its public API in September 2026, so ERNIE takes its slot. Actual rates follow the live console.",
     "把“接入”与“运行”拆开的两层": "Two layers: connect, and run",
     "业务系统只需要面向统一网关；供应商差异、渠道状态与容量调度，都收敛在网关内部处理。": "Business systems talk only to one gateway; provider differences, channel health and capacity scheduling stay inside it.",
     "调用方": "Callers",

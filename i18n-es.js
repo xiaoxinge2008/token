@@ -10,6 +10,7 @@ window.TF_I18N.es = {
   counts: { seedTpm: "800 M", gemini: "40 M", rpm: "500 K", video: "3.000" },
   ph: { search: "Buscar modelos, p. ej. kimi, claude, deepseek" },
   ui: {
+    "官方报价单 · 每日 08:30 核价 · 价格更新于": "Tarifa oficial · revisión diaria 08:30 · precios actualizados ",
     "🎄 2026 圣诞季 · 每日核价：官方报价单已按 16 家官网更新 · 新用户注册即赠 500 万 Token": "🎄 Navidad 2026 · Revisión diaria: la tarifa oficial se actualiza con 16 webs · 5 M de tokens gratis al registrarte",
     "🎄 2026 圣诞限定 · 全线模型低至 4.5 折": "🎄 Oferta navideña 2026 · modelos seleccionados desde el 45 % del precio de lista",
     "官方报价单 · 每日更新 ·": "Tarifa oficial · actualización diaria · ",
@@ -58,7 +59,7 @@ window.TF_I18N.es = {
     "国产六小龙": "Seis Dragones",
     "国产其他": "Otros CN",
     "官方报价单 ·": "Tarifa oficial · ",
-    "价格口径：每日按各厂商官网公示价核对（本页更新于 2026-12-24），国际模型为 USD、国产模型为 CNY，均按每百万 Token 计； 含峰谷或阶梯定价的取标价 / 高峰价（如 DeepSeek、文心空闲时段约为标价五折，混元、星火活动期另有折扣）。 另：原「六小虎」中的零一万物已于 2026 年 9 月停止公开 API 服务，故以文心（ERNIE）补位，实际单价以控制台实时报价为准。": "Base de precios: revisada a diario contra la página oficial de cada proveedor (esta página, 2026-12-24). Modelos internacionales en USD y chinos en CNY, por millón de tokens. Cuando hay tarifa punta/valle o por tramos se muestra el precio de tarifa o de punta (en DeepSeek y ERNIE el valle es ~50 % de la tarifa; Hunyuan y Spark tienen descuentos temporales). Nota: 01.AI (uno de los Seis Tigres) cerró su API pública en septiembre de 2026 y su plaza la ocupa ERNIE. El precio real es el de la consola.",
+    "价格口径：每日按各厂商官网公示价核对，国际模型为 USD、国产模型为 CNY，均按每百万 Token 计； 含峰谷或阶梯定价的取标价 / 高峰价（如 DeepSeek、文心空闲时段约为标价五折，混元、星火活动期另有折扣）。 另：原「六小虎」中的零一万物已于 2026 年 9 月停止公开 API 服务，故以文心（ERNIE）补位，实际单价以控制台实时报价为准。": "Base de precios: revisada a diario contra la página oficial de cada proveedor. Modelos internacionales en USD y chinos en CNY, por millón de tokens. Cuando hay tarifa punta/valle o por tramos se muestra el precio de tarifa o de punta (en DeepSeek y ERNIE el valle es ~50 % de la tarifa; Hunyuan y Spark tienen descuentos temporales). Nota: 01.AI (uno de los Seis Tigres) cerró su API pública en septiembre de 2026 y su plaza la ocupa ERNIE. El precio real es el de la consola.",
     "把“接入”与“运行”拆开的两层": "Dos capas: conectar y operar",
     "业务系统只需要面向统一网关；供应商差异、渠道状态与容量调度，都收敛在网关内部处理。": "Los sistemas solo hablan con una pasarela; las diferencias entre proveedores, la salud de los canales y la programación de capacidad se resuelven dentro.",
     "调用方": "Quien llama",
