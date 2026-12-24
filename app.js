@@ -137,16 +137,16 @@
       c2: "#b18bff",
       tags: ["3 万亿参数", "1M 上下文", "原生视觉"],
       desc: "K3.1 Pro 主打代码、3D 创作与金融建模；Highspeed 版约 3 倍速、价格翻倍；K2 系列将于 12 月底下线。",
-      intro: "Kimi 当前旗舰是 K3.1 Pro：3 万亿级参数、原生支持视觉理解、104 万 Token 上下文，在代码、3D 创作、金融研究与建模上提升明显，价格 $2 输入 / $10 输出每百万 Token，缓存命中 $0.20。需要更低延迟时可选 K3.1 Pro Highspeed（约 3 倍速，$4/$20）。上一代 K3 是 2.8 万亿参数的开源旗舰，仍以 $3/$15 提供服务。K2 系列自 2026 年 10 月起停止向新用户开放，12 月底全线下线，建议提前迁移。12 月新公布的 K3.2 Flash（输入 ¥2 / 输出 ¥8、缓存命中 ¥0.04、1M 上下文、原生图片与视频输入）暂未上线 API 开放平台，需联系销售采购。",
+      intro: "Kimi 当前旗舰是 K3.1 Pro：3 万亿级参数、原生支持视觉理解、104 万 Token 上下文，在代码、3D 创作、金融研究与建模上提升明显，价格 ¥13 输入 / ¥68 输出每百万 Token，缓存命中 ¥1.30。需要更低延迟时可选 K3.1 Pro Highspeed（约 3 倍速，¥26/¥136）。上一代 K3 是 2.8 万亿参数的开源旗舰，仍以 ¥20/¥100 提供服务。K2 系列自 2026 年 10 月起停止向新用户开放，12 月底全线下线，建议提前迁移。12 月新公布的 K3.2 Flash（输入 ¥2 / 输出 ¥8、缓存命中 ¥0.04、1M 上下文、原生图片与视频输入）暂未上线 API 开放平台，需联系销售采购。",
       models: [
-        { n: "kimi-k3.1-pro", t: "3 万亿参数旗舰", ctx: "1M", pin: "$2", pout: "$10" },
-        { n: "kimi-k3.1-pro-highspeed", t: "高速版（约 3×）", ctx: "1M", pin: "$4", pout: "$20" },
+        { n: "kimi-k3.1-pro", t: "3 万亿参数旗舰", ctx: "1M", pin: "¥13", pout: "¥68" },
+        { n: "kimi-k3.1-pro-highspeed", t: "高速版（约 3×）", ctx: "1M", pin: "¥26", pout: "¥136" },
         { n: "kimi-k3", t: "开源旗舰", ctx: "1M", pin: "¥20", pout: "¥100", rate: 0.7 }
       ],
       cap: [["2,000 万", "日请求容量"], ["2 亿", "TPM 吞吐"], ["5 万", "RPM 请求速率"], ["1.2 万", "并发请求"]],
       scenes: ["长文档与研报分析", "3D 创作与建模", "金融研究与建模", "复杂问题拆解"],
-      pin: "$2 起",
-      pout: "$10 起",
+      pin: "¥13 起",
+      pout: "¥68 起",
       ctx: "1M",
       daily: "2,000 万 / 日"
     },
@@ -561,25 +561,32 @@
 
   function stripQi(s) { return String(s).replace(/\s*起\s*$/, ""); }
 
-  /* 某厂商下折扣力度最大的模型（对外价最低） */
+  /* 某厂商的最低对外价（无折扣的模型按官网价参与比较） */
   function pubMin(p) {
     var best = null;
     p.models.forEach(function (m) {
-      if (!m.rate) return;
+      var r = m.rate || 1;
       var mm = String(m.pin).match(/^([¥$])(\d+(?:\.\d+)?)/);
       var om = String(m.pout).match(/^([¥$])(\d+(?:\.\d+)?)/);
       if (!mm) return;
-      var pinP = Math.round(parseFloat(mm[2]) * m.rate * 1000) / 1000;
-      var poutP = om ? Math.round(parseFloat(om[2]) * m.rate * 1000) / 1000 : null;
-      if (!best || pinP < best.in) best = { cur: mm[1], in: pinP, out: poutP, rate: m.rate };
+      var pinP = Math.round(parseFloat(mm[2]) * r * 1000) / 1000;
+      var poutP = om ? Math.round(parseFloat(om[2]) * r * 1000) / 1000 : null;
+      if (!best || pinP < best.in) best = { cur: mm[1], in: pinP, out: poutP, rate: m.rate || 0 };
     });
     return best;
   }
 
+  /* 该厂商最大的折扣力度（用于角标） */
+  function bestRate(p) {
+    var r = 0;
+    p.models.forEach(function (m) { if (m.rate && (!r || m.rate < r)) r = m.rate; });
+    return r;
+  }
+
   function discHTML(p) {
     var d = pubMin(p);
-    if (!d) return '<span class="dd-same">' + L("同官网价") + "</span>";
-    return esc(d.cur + d.in + " / " + d.cur + d.out) + " <em>" + rateLabel(d.rate) + "</em>";
+    if (!d || !bestRate(p)) return '<span class="dd-same">' + L("同官网价") + "</span>";
+    return esc(d.cur + d.in + " / " + d.cur + d.out) + (d.rate ? " <em>" + rateLabel(d.rate) + "</em>" : "");
   }
 
   function esc(s) {
@@ -697,7 +704,7 @@
         '<div class="mcard-top">' +
           '<span class="mono-mark" style="--c1:' + p.c1 + ";--c2:" + p.c2 + '">' + esc(p.mark) + "</span>" +
           '<div class="mcard-title"><h3>' + esc(displayName(p)) + "</h3><p>" + esc(PT(p, "org")) + "</p></div>" +
-          (pubMin(p) ? '<span class="mcard-off">' + L("低至") + " " + rateLabel(pubMin(p).rate) + "</span>" : "") +
+          (bestRate(p) ? '<span class="mcard-off">' + L("低至") + " " + rateLabel(bestRate(p)) + "</span>" : "") +
         "</div>" +
         '<p class="mcard-desc">' + esc(PT(p, "desc")) + "</p>" +
         '<div class="chips">' + models + "</div>" +

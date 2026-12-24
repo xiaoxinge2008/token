@@ -315,7 +315,7 @@ window.TF_I18N.en = {
       org: "Moonshot AI · China Six Dragons",
       tags: ["3T parameters", "1M context", "Native vision"],
       desc: "K3.1 Pro is a 3-trillion-parameter flagship with 1M context and native vision, at $2/$10 — same as Claude Sonnet.",
-      intro: "Kimi's flagship is K3.1 Pro: 3 trillion parameters, native vision, a 1.04M-token context, and clear gains in coding, 3D creation and financial modelling at $2 input / $10 output per million tokens ($0.20 cache hits). For lower latency choose K3.1 Pro Highspeed (about 3× speed, $4/$20). The previous open-weights K3 (2.8T) is still served at $3/$15. The K2 line closed to new users in October 2026 and retires at the end of December. The newly announced K3.2 Flash (¥2/¥8, 1M context) is not yet on the public API — contact sales.",
+      intro: "Kimi's flagship is K3.1 Pro: 3 trillion parameters, native vision, a 1.04M-token context, and clear gains in coding, 3D creation and financial modelling at ¥13 input / ¥68 output per million tokens (¥1.30 cache hits). For lower latency choose K3.1 Pro Highspeed (about 3× speed, ¥26/¥136). The previous open-weights K3 (2.8T) is still served at ¥20/¥100. The K2 line closed to new users in October 2026 and retires at the end of December. The newly announced K3.2 Flash (¥2/¥8, 1M context) is not yet on the public API — contact sales.",
       scenes: ["Long documents & research", "3D creation & modelling", "Financial research", "Complex problem breakdown"],
       roles: { "3 万亿参数旗舰": "3T-parameter flagship", "高速版（约 3×）": "Highspeed (~3×)", "开源旗舰": "Open-weights flagship" }
     },

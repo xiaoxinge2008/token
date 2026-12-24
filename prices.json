@@ -30,9 +30,24 @@
       "out": 7,
       "cur": "¥"
     },
+    "kimi-k3.1-pro": {
+      "in": 13,
+      "out": 68,
+      "cur": "¥"
+    },
+    "kimi-k3.1-pro-highspeed": {
+      "in": 26,
+      "out": 136,
+      "cur": "¥"
+    },
     "kimi-k3": {
       "in": 20,
       "out": 100,
+      "cur": "¥"
+    },
+    "qwen4-max": {
+      "in": 10,
+      "out": 30,
       "cur": "¥"
     },
     "qwen3.8-max": {
@@ -52,37 +67,34 @@
   "sources": [
     {
       "name": "deepseek",
-      "at": "2026-12-24T16:08:57.137Z",
+      "at": "2026-12-24T16:18:01.665Z",
       "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
       "ok": true,
-      "changed": false,
-      "parsed": {
-        "flashPeakIn": "2",
-        "flashPeakOut": "8",
-        "proPeakIn": "9.0",
-        "proPeakOut": "27.0"
-      }
+      "changed": false
     },
     {
       "name": "bigmodel",
-      "at": "2026-12-24T16:08:57.306Z",
-      "url": "https://www.bigmodel.cn/pricing",
+      "at": "2026-12-24T16:18:01.897Z",
+      "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
       "ok": true,
-      "reason": "页面动态渲染，保留上次核对值"
+      "changed": true,
+      "hit": 3
     },
     {
       "name": "kimi",
-      "at": "2026-12-24T16:08:58.056Z",
+      "at": "2026-12-24T16:18:02.559Z",
       "url": "https://platform.kimi.com/docs/pricing/chat",
       "ok": true,
-      "reason": "价格表随页面动态渲染，保留上次核对值"
+      "changed": true,
+      "hit": 3
     },
     {
       "name": "qwen",
-      "at": "2026-12-24T16:08:58.501Z",
-      "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-max",
+      "at": "2026-12-24T16:18:03.380Z",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-max , https://help.aliyun.com/zh/model-studio/qwen4-max",
       "ok": true,
-      "reason": "表格结构变化，保留上次核对值"
+      "changed": false,
+      "hit": 2
     }
   ]
 }

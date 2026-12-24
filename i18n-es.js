@@ -315,7 +315,7 @@ window.TF_I18N.es = {
       org: "Moonshot AI · Seis Dragones",
       tags: ["3 billones de parámetros", "Contexto 1 M", "Visión nativa"],
       desc: "K3.1 Pro es un insignia de 3 billones de parámetros con 1 M de contexto y visión nativa, a 2/10 USD como Sonnet.",
-      intro: "K3.1 Pro es el insignia de Kimi: 3 billones de parámetros, visión nativa y 1,04 M de contexto, a 2 USD entrada / 10 USD salida por millón (0,20 USD caché). Para menor latencia existe K3.1 Pro Highspeed (unas 3× más rápido, 4/20 USD); el abierto K3 sigue a 3/15 USD. La serie K2 se retira a final de diciembre y el nuevo K3.2 Flash (¥2/¥8) aún no está en la API pública: contactar con ventas.",
+      intro: "K3.1 Pro es el insignia de Kimi: 3 billones de parámetros, visión nativa y 1,04 M de contexto, a ¥13 entrada / ¥68 salida por millón (¥1,30 caché). Para menor latencia existe K3.1 Pro Highspeed (unas 3× más rápido, ¥26/¥136); el abierto K3 sigue a ¥20/¥100. La serie K2 se retira a final de diciembre y el nuevo K3.2 Flash (¥2/¥8) aún no está en la API pública: contactar con ventas.",
       scenes: ["Documentos e informes largos", "Creación 3D y modelado", "Investigación financiera", "Descomposición de problemas"],
       roles: { "3 万亿参数旗舰": "Insignia de 3 billones", "高速版（约 3×）": "Highspeed (~3×)", "开源旗舰": "Insignia abierto" }
     },
