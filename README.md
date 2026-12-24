@@ -17,6 +17,18 @@ tokenflow/
 └── README.md
 ```
 
+## 圣诞主题（2026）
+
+- 视觉：松林墨绿底 + 暖金 / 浆果红主渐变，顶栏糖果条纹、Logo 圣诞帽、页脚雪堆、飘雪 canvas（尊重 `prefers-reduced-motion`）
+- 样式集中在 `styles.css` 末尾「🎄 2026 圣诞主题装饰层」，配色变量改动也都在这一段，节后删除/替换即可回到常规主题
+
+## 官方报价单 · 每日更新
+
+- `prices.json`：各模型**官方价**、折扣率与最后核对日期（`checkedAt`）；页面启动时 `fetch('prices.json', {cache:'no-store'})` 实时拉取并合并（`app.js` 的 `loadLivePrices / applyLivePrices`），拉不到时回退到内嵌数据
+- `scripts/check-prices.mjs`：抓取 DeepSeek / 智谱 / Kimi / 阿里云百炼 的官方价目页，命中严格正则就更新官方价，结果写入 `prices.json`
+- `.github/workflows/update-prices.yml`：每天 08:30（北京时间）自动跑一次核对脚本，有变化就提交，无变化也会更新 `checkedAt`
+- 展示：卡片同时给出「官网价」与「最低折扣价（含折扣标签）」，详情弹窗为「官网价 | 折扣 | 对外价」三列
+
 ## 多语言
 
 - 源语言是中文，直接写在 `index.html` 与 `app.js` 的 `PROVIDERS` 里；其他语言放在 `i18n-*.js`：`ui`（按中文原文索引的界面词典）、`html`（含标签块的整段替换）、`p`（各厂商的 org / desc / intro / tags / scenes / roles）、`counts`、`ph`。

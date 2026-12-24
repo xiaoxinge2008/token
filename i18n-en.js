@@ -10,6 +10,13 @@ window.TF_I18N.en = {
   counts: { seedTpm: "800M", gemini: "40M", rpm: "500K", video: "3,000" },
   ph: { search: "Search models, e.g. kimi, claude, deepseek" },
   ui: {
+    "🎄 2026 圣诞季 · 每日核价：官方报价单已按 16 家官网更新 · 新用户注册即赠 500 万 Token": "🎄 Christmas 2026 · Daily price check: the official rate sheet is refreshed from 16 vendor sites · New users get 5M tokens free",
+    "🎄 2026 圣诞限定 · 全线模型低至 4.5 折": "🎄 2026 Holiday offer · selected models from 45% of list price",
+    "官方报价单 · 每日更新 ·": "Official rate sheet · daily update · ",
+    "官网价 / 百万": "Official / 1M",
+    "最低折扣价": "Lowest price",
+    "同官网价": "= official",
+    "低至": "from",
     "对外价：按 2026-12-15《枫清模型报价》折扣率执行，对外价 = 官网价 × 折扣率（DeepSeek、GLM 4.5 折，Kimi K3 7 折，Qwen3.8-Max 8.5 折）；未列折扣的模型按官网价。": "Public price: per the 2026-12-15 quote-sheet discount — public price = official price × rate (DeepSeek and GLM at 45%, Kimi K3 at 70%, Qwen3.8-Max at 85%); models not listed keep the official price.",
     "官网价": "Official price",
     "折扣": "Discount",

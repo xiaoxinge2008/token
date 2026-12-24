@@ -8,7 +8,7 @@
      1. 模型数据（示例口径，实际以控制台报价为准）
      --------------------------------------------------------- */
   /* 报价单日期：每日按各厂商官网公示价核对后更新此日期 */
-  var PRICE_DATE = "2026-12-24";
+  var PRICE_DATE = "2026-12-25";
 
   /* 各厂商官方价目页 */
   var PRICE_SRC = {
@@ -122,8 +122,8 @@
       ],
       cap: [["1,500 万", "日请求容量"], ["1.2 亿", "TPM 吞吐"], ["4 万", "RPM 请求速率"], ["1 万", "并发请求"]],
       scenes: ["中文客服与工单", "代码生成视频 / 3D", "表单票据识别", "信创国产化替代"],
-      pin: "¥0.36 起",
-      pout: "¥1.26 起",
+      pin: "¥0.8 起",
+      pout: "¥2.8 起",
       ctx: "1M",
       daily: "1,500 万 / 日"
     },
@@ -259,8 +259,8 @@
       ],
       cap: [["5,000 万", "日请求容量"], ["5 亿", "TPM 吞吐"], ["12 万", "RPM 请求速率"], ["3 万", "并发请求"]],
       scenes: ["批量内容生成", "夜间批处理", "代码补全", "数据清洗与抽取"],
-      pin: "¥0.9 起",
-      pout: "¥3.6 起",
+      pin: "¥2 起",
+      pout: "¥8 起",
       ctx: "1M",
       daily: "5,000 万 / 日"
     },
@@ -559,6 +559,29 @@
     return LANG === "zh" ? (Math.round(rate * 100) / 10) + " 折" : Math.round(rate * 100) + "%";
   }
 
+  function stripQi(s) { return String(s).replace(/\s*起\s*$/, ""); }
+
+  /* 某厂商下折扣力度最大的模型（对外价最低） */
+  function pubMin(p) {
+    var best = null;
+    p.models.forEach(function (m) {
+      if (!m.rate) return;
+      var mm = String(m.pin).match(/^([¥$])(\d+(?:\.\d+)?)/);
+      var om = String(m.pout).match(/^([¥$])(\d+(?:\.\d+)?)/);
+      if (!mm) return;
+      var pinP = Math.round(parseFloat(mm[2]) * m.rate * 1000) / 1000;
+      var poutP = om ? Math.round(parseFloat(om[2]) * m.rate * 1000) / 1000 : null;
+      if (!best || pinP < best.in) best = { cur: mm[1], in: pinP, out: poutP, rate: m.rate };
+    });
+    return best;
+  }
+
+  function discHTML(p) {
+    var d = pubMin(p);
+    if (!d) return '<span class="dd-same">' + L("同官网价") + "</span>";
+    return esc(d.cur + d.in + " / " + d.cur + d.out) + " <em>" + rateLabel(d.rate) + "</em>";
+  }
+
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
@@ -674,12 +697,13 @@
         '<div class="mcard-top">' +
           '<span class="mono-mark" style="--c1:' + p.c1 + ";--c2:" + p.c2 + '">' + esc(p.mark) + "</span>" +
           '<div class="mcard-title"><h3>' + esc(displayName(p)) + "</h3><p>" + esc(PT(p, "org")) + "</p></div>" +
+          (pubMin(p) ? '<span class="mcard-off">' + L("低至") + " " + rateLabel(pubMin(p).rate) + "</span>" : "") +
         "</div>" +
         '<p class="mcard-desc">' + esc(PT(p, "desc")) + "</p>" +
         '<div class="chips">' + models + "</div>" +
         '<dl class="mcard-stats">' +
-          "<div><dt>" + L("输入价 / 百万") + "</dt><dd>" + esc(priceTag(p.pin)) + "</dd></div>" +
-          "<div><dt>" + L("输出价 / 百万") + "</dt><dd>" + esc(priceTag(p.pout)) + "</dd></div>" +
+          "<div><dt>" + L("官网价 / 百万") + "</dt><dd>" + esc(stripQi(p.pin)) + " / " + esc(stripQi(p.pout)) + "</dd></div>" +
+          "<div><dt>" + L("最低折扣价") + "</dt><dd class=\"dd-disc\">" + discHTML(p) + "</dd></div>" +
           "<div><dt>" + L("上下文") + "</dt><dd>" + esc(p.ctx) + "</dd></div>" +
           "<div><dt>" + L("日请求容量") + "</dt><dd>" + esc(locNum(p.daily)) + "</dd></div>" +
         "</dl>" +
@@ -961,6 +985,45 @@
 
     $("#volSlider").addEventListener("input", calcPeak);
     $("#shiftSlider").addEventListener("input", calcPeak);
+  }
+
+  /* ---------------------------------------------------------
+     5.6 每日实时报价（prices.json 由 GitHub Actions 每日核对更新）
+     --------------------------------------------------------- */
+  function applyLivePrices(j) {
+    if (!j || !j.official) return;
+    var changed = false;
+    PROVIDERS.forEach(function (p) {
+      p.models.forEach(function (m) {
+        var o = j.official[m.n];
+        if (o && typeof o.in === "number" && typeof o.out === "number") {
+          m.pin = (o.cur || "¥") + o.in;
+          m.pout = (o.cur || "¥") + o.out;
+          changed = true;
+        }
+        if (j.rates && typeof j.rates[m.n] === "number") m.rate = j.rates[m.n];
+      });
+    });
+    if (j.checkedAt) PRICE_DATE = j.checkedAt;
+    var f = j.official["deepseek-v4.1-flash"], pr = j.official["deepseek-v4.1-pro"];
+    var rf = (j.rates || {})["deepseek-v4.1-flash"] || 1, rp = (j.rates || {})["deepseek-v4.1-pro"] || 1;
+    if (f && pr) {
+      OFFPEAK[0].inPeak = f.in * rf; OFFPEAK[0].outPeak = f.out * rf;
+      OFFPEAK[0].inOff = f.in * rf / 2; OFFPEAK[0].outOff = f.out * rf / 2;
+      OFFPEAK[1].inPeak = pr.in * rp; OFFPEAK[1].outPeak = pr.out * rp;
+      OFFPEAK[1].inOff = pr.in * rp / 2; OFFPEAK[1].outOff = pr.out * rp / 2;
+    }
+    var pd = $("#priceDate");
+    if (pd) pd.textContent = PRICE_DATE;
+    if (changed) { renderCards(); renderHeat(); calcPeak(); }
+  }
+
+  function loadLivePrices() {
+    if (typeof fetch !== "function" || location.protocol === "file:") return;
+    fetch("prices.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j) applyLivePrices(j); })
+      .catch(function () {});
   }
 
   /* ---------------------------------------------------------
@@ -1309,6 +1372,45 @@
   }
 
   /* ---------------------------------------------------------
+     10.6 圣诞飘雪（轻量 canvas，尊重 prefers-reduced-motion）
+     --------------------------------------------------------- */
+  function initSnow() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var c = document.getElementById("snow");
+    if (!c) { c = document.createElement("canvas"); c.id = "snow"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c); }
+    var ctx = c.getContext("2d");
+    if (!ctx) return;
+    var W = 0, H = 0, flakes = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(34, Math.round(W / 28));
+      flakes = [];
+      for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, s: 0.35 + Math.random() * 1.05, d: Math.random() * 6.28, o: 0.3 + Math.random() * 0.5 });
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    var last = 0;
+    function tick(ts) {
+      var dt = Math.min(32, ts - (last || ts)); last = ts;
+      if (!document.hidden) {
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.y += (f.s * dt) / 16; f.d += (0.012 * dt) / 16; f.x += Math.sin(f.d) * 0.55;
+          if (f.y > H + 4) { f.y = -6; f.x = Math.random() * W; }
+          if (f.x < -6) f.x = W + 6; else if (f.x > W + 6) f.x = -6;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+          ctx.fillStyle = "rgba(255,255,255," + f.o + ")"; ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------------------------------------------------------
      11. 初始化
      --------------------------------------------------------- */
   function boot() {
@@ -1328,6 +1430,8 @@
     initNav();
     initLangSwitch();
     applyLanguage(LANG, { initial: true });
+    loadLivePrices();
+    initSnow();
 
   }
 

@@ -1,0 +1,88 @@
+{
+  "checkedAt": "2026-12-25",
+  "checkedAtText": "每日 08:30（北京时间）自动核对各厂商官网公开价目",
+  "discountSource": "2026-12-15 枫清模型报价",
+  "official": {
+    "deepseek-v4.1-flash": {
+      "in": 2,
+      "out": 8,
+      "cur": "¥",
+      "note": "高峰价；空闲时段为高峰的 50%"
+    },
+    "deepseek-v4.1-pro": {
+      "in": 9,
+      "out": 27,
+      "cur": "¥",
+      "note": "高峰价；空闲时段为高峰的 50%"
+    },
+    "glm-5.4": {
+      "in": 8,
+      "out": 28,
+      "cur": "¥"
+    },
+    "glm-5.3-flash": {
+      "in": 0.8,
+      "out": 2.8,
+      "cur": "¥"
+    },
+    "glm-5.3-flashx": {
+      "in": 2,
+      "out": 7,
+      "cur": "¥"
+    },
+    "kimi-k3": {
+      "in": 20,
+      "out": 100,
+      "cur": "¥"
+    },
+    "qwen3.8-max": {
+      "in": 12,
+      "out": 36,
+      "cur": "¥"
+    }
+  },
+  "rates": {
+    "deepseek-v4.1-flash": 0.45,
+    "deepseek-v4.1-pro": 0.45,
+    "glm-5.4": 0.45,
+    "glm-5.3-flash": 0.45,
+    "kimi-k3": 0.7,
+    "qwen3.8-max": 0.85
+  },
+  "sources": [
+    {
+      "name": "deepseek",
+      "at": "2026-12-24T16:08:57.137Z",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "ok": true,
+      "changed": false,
+      "parsed": {
+        "flashPeakIn": "2",
+        "flashPeakOut": "8",
+        "proPeakIn": "9.0",
+        "proPeakOut": "27.0"
+      }
+    },
+    {
+      "name": "bigmodel",
+      "at": "2026-12-24T16:08:57.306Z",
+      "url": "https://www.bigmodel.cn/pricing",
+      "ok": true,
+      "reason": "页面动态渲染，保留上次核对值"
+    },
+    {
+      "name": "kimi",
+      "at": "2026-12-24T16:08:58.056Z",
+      "url": "https://platform.kimi.com/docs/pricing/chat",
+      "ok": true,
+      "reason": "价格表随页面动态渲染，保留上次核对值"
+    },
+    {
+      "name": "qwen",
+      "at": "2026-12-24T16:08:58.501Z",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-max",
+      "ok": true,
+      "reason": "表格结构变化，保留上次核对值"
+    }
+  ]
+}

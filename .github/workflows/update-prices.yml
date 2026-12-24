@@ -1,0 +1,32 @@
+name: update-prices
+
+on:
+  schedule:
+    # 每天 00:30 UTC = 北京时间 08:30
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Check official prices
+        run: bun scripts/check-prices.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "chore(prices): daily check $(date -u +%F)"
+            git push
+          fi
