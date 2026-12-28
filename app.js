@@ -15,7 +15,15 @@
     var day = String(d.getUTCDate()).padStart(2, "0");
     return d.getUTCFullYear() + "-" + m + "-" + day;
   }
-  var PRICE_DATE = todayBJ();
+  function fmtBJ(iso) {
+    var d = new Date(new Date(iso).getTime() + 8 * 3600 * 1000);
+    var p = function (n) { return String(n).padStart(2, "0"); };
+    return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate()) + " " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes());
+  }
+  /* 价格更新日期 = 最近一次官方价发生变动的日期（prices.json 的 checkedAt，变价时由定时任务写入） */
+  var PRICE_DATE = "2026-12-25";
+  /* 最近一次 08:30 核价任务的实际运行时间（GitHub Actions 运行记录） */
+  var CHECK_TIME = "";
 
   /* 各厂商官方价目页 */
   var PRICE_SRC = {
@@ -1026,9 +1034,36 @@
       OFFPEAK[1].inPeak = pr.in * rp; OFFPEAK[1].outPeak = pr.out * rp;
       OFFPEAK[1].inOff = pr.in * rp / 2; OFFPEAK[1].outOff = pr.out * rp / 2;
     }
+    if (j.checkedAt) PRICE_DATE = j.checkedAt;
     var pd = $("#priceDate");
     if (pd) pd.textContent = PRICE_DATE;
     if (changed) { renderCards(); renderHeat(); calcPeak(); }
+  }
+
+  function renderCheckDate() {
+    var el = $("#checkDate");
+    if (el) el.textContent = CHECK_TIME || todayBJ();
+  }
+
+  /* 读取定时任务最近一次成功运行的时间，让「最近核价」与 08:30 任务真实同步（10 分钟会话缓存，避免频繁请求） */
+  function loadLastCheck() {
+    renderCheckDate();
+    if (typeof fetch !== "function" || location.protocol === "file:") return;
+    try {
+      var cached = JSON.parse(sessionStorage.getItem("tf_lastcheck") || "null");
+      if (cached && cached.v && Date.now() - cached.t < 600000) { CHECK_TIME = cached.v; renderCheckDate(); return; }
+    } catch (e) {}
+    fetch("https://api.github.com/repos/xiaoxinge2008/token/actions/workflows/update-prices.yml/runs?per_page=1&status=success", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var list = j && j.workflow_runs;
+        if (list && list.length) {
+          CHECK_TIME = fmtBJ(list[0].run_started_at || list[0].updated_at || list[0].created_at);
+          try { sessionStorage.setItem("tf_lastcheck", JSON.stringify({ t: Date.now(), v: CHECK_TIME })); } catch (e) {}
+        }
+        renderCheckDate();
+      })
+      .catch(function () { renderCheckDate(); });
   }
 
   function loadLivePrices() {
@@ -1444,6 +1479,7 @@
     initLangSwitch();
     applyLanguage(LANG, { initial: true });
     loadLivePrices();
+    loadLastCheck();
     initSnow();
 
   }
