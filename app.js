@@ -1042,7 +1042,12 @@
 
   function renderCheckDate() {
     var el = $("#checkDate");
-    if (el) el.textContent = CHECK_TIME || todayBJ();
+    if (!el) return;
+    if (CHECK_TIME) { el.textContent = CHECK_TIME; return; }
+    /* 拿不到 Actions 记录（如 API 限流/离线）时，按定时任务推算：北京时间 10:00 前视为昨日已核价 */
+    var d = new Date(Date.now() + 8 * 3600 * 1000);
+    if (d.getUTCHours() < 10) d = new Date(d.getTime() - 24 * 3600 * 1000);
+    el.textContent = d.getUTCFullYear() + "-" + String(d.getUTCMonth() + 1).padStart(2, "0") + "-" + String(d.getUTCDate()).padStart(2, "0");
   }
 
   /* 读取定时任务最近一次成功运行的时间，让「最近核价」与 08:30 任务真实同步（10 分钟会话缓存，避免频繁请求） */
