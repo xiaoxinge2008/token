@@ -1335,7 +1335,7 @@
   /* ---------------------------------------------------------
      10.5 多语言：DOM 翻译与切换
      --------------------------------------------------------- */
-  var SKIP_SEL = "#modelGrid,#modalBody,#peakHeat,#peakTabs,#devCode,#heroCode,#heatHours,#peakRule,.cap b,#langSwitch";
+  var SKIP_SEL = "#modelGrid,#modalBody,#peakHeat,#peakTabs,#devCode,#heroCode,#heatHours,#peakRule,.cap b,#langSwitch,#nyCount";
 
   function translateDom() {
     var d = D();
@@ -1427,40 +1427,88 @@
   /* ---------------------------------------------------------
      10.6 圣诞飘雪（轻量 canvas，尊重 prefers-reduced-motion）
      --------------------------------------------------------- */
-  function initSnow() {
+  function initNYFx() {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var c = document.getElementById("snow");
-    if (!c) { c = document.createElement("canvas"); c.id = "snow"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c); }
+    var c = document.getElementById("fx");
+    if (!c) { c = document.createElement("canvas"); c.id = "fx"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c); }
     var ctx = c.getContext("2d");
     if (!ctx) return;
-    var W = 0, H = 0, flakes = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dust = [], sparks = [], nextBurst = 0;
+    var COLORS = ["#ffd76e", "#f6b73c", "#ff8a5c", "#ef5a4c", "#9db4ff", "#c4a2ff", "#ffffff"];
     function resize() {
       W = window.innerWidth; H = window.innerHeight;
       c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.max(34, Math.round(W / 28));
-      flakes = [];
-      for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, s: 0.35 + Math.random() * 1.05, d: Math.random() * 6.28, o: 0.3 + Math.random() * 0.5 });
+      dust = [];
+      var n = Math.max(26, Math.round(W / 36));
+      for (var i = 0; i < n; i++) dust.push({ x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 1.7, vy: 0.15 + Math.random() * 0.5, a: 0.18 + Math.random() * 0.42, p: Math.random() * 6.28 });
     }
     window.addEventListener("resize", resize);
     resize();
+    function burst(x, y) {
+      var col = COLORS[(Math.random() * COLORS.length) | 0];
+      var k = 26 + ((Math.random() * 18) | 0);
+      for (var i = 0; i < k; i++) {
+        var ang = (Math.PI * 2 * i) / k + Math.random() * 0.3;
+        var sp = 0.6 + Math.random() * 2.4;
+        sparks.push({ x: x, y: y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 1, decay: 0.012 + Math.random() * 0.012, r: 1 + Math.random() * 1.6, c: Math.random() < 0.25 ? COLORS[(Math.random() * COLORS.length) | 0] : col });
+      }
+    }
     var last = 0;
     function tick(ts) {
       var dt = Math.min(32, ts - (last || ts)); last = ts;
       if (!document.hidden) {
         ctx.clearRect(0, 0, W, H);
-        for (var i = 0; i < flakes.length; i++) {
-          var f = flakes[i];
-          f.y += (f.s * dt) / 16; f.d += (0.012 * dt) / 16; f.x += Math.sin(f.d) * 0.55;
-          if (f.y > H + 4) { f.y = -6; f.x = Math.random() * W; }
-          if (f.x < -6) f.x = W + 6; else if (f.x > W + 6) f.x = -6;
+        for (var i = 0; i < dust.length; i++) {
+          var f = dust[i];
+          f.y -= (f.vy * dt) / 16; f.x += Math.sin(f.p + ts / 2600) * 0.25; f.p += 0.01;
+          if (f.y < -6) { f.y = H + 6; f.x = Math.random() * W; }
           ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832);
-          ctx.fillStyle = "rgba(255,255,255," + f.o + ")"; ctx.fill();
+          ctx.fillStyle = "rgba(255, 215, 110," + f.a + ")"; ctx.fill();
         }
+        if (H > 0 && ts > nextBurst && sparks.length < 170) {
+          burst(W * (0.1 + Math.random() * 0.8), H * (0.06 + Math.random() * 0.32));
+          nextBurst = ts + 1900 + Math.random() * 1700;
+        }
+        for (var j = sparks.length - 1; j >= 0; j--) {
+          var sp = sparks[j];
+          sp.x += (sp.vx * dt) / 16; sp.y += (sp.vy * dt) / 16;
+          sp.vy += (0.028 * dt) / 16; sp.vx *= 0.992; sp.vy *= 0.992;
+          sp.life -= (sp.decay * dt) / 16;
+          if (sp.life <= 0) { sparks.splice(j, 1); continue; }
+          ctx.globalAlpha = Math.max(0, sp.life);
+          ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, 6.2832); ctx.fillStyle = sp.c; ctx.fill();
+        }
+        ctx.globalAlpha = 1;
       }
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
+  }
+
+  /* 2027 元旦倒计时（北京时间 2027-01-01 00:00 = UTC 2026-12-31 16:00） */
+  var NY_TARGET = Date.UTC(2026, 11, 31, 16, 0, 0);
+  var NY_TXT = {
+    zh: { fmt: function (d, hm) { return "距 2027 元旦还有 " + d + " 天 " + hm; }, done: "🎆 2027 新年快乐" },
+    en: { fmt: function (d, hm) { return d + "d " + hm + " to New Year 2027"; }, done: "🎆 Happy New Year 2027" },
+    es: { fmt: function (d, hm) { return d + " d " + hm + " para el Año Nuevo 2027"; }, done: "🎆 Feliz Año Nuevo 2027" },
+    ja: { fmt: function (d, hm) { return "2027 年元日まで " + d + " 日 " + hm; }, done: "🎆 あけましておめでとう 2027" }
+  };
+  function initCountdown() {
+    var el = $("#nyCount");
+    if (!el) return;
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    function tick() {
+      var t = NY_TXT[LANG] || NY_TXT.zh;
+      var diff = NY_TARGET - Date.now();
+      if (diff <= 0) { el.textContent = t.done; return; }
+      var s = Math.floor(diff / 1000);
+      var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+      el.textContent = t.fmt(d, pad(h) + ":" + pad(m) + ":" + pad(sec));
+    }
+    tick();
+    setInterval(tick, 1000);
   }
 
   /* ---------------------------------------------------------
@@ -1485,7 +1533,8 @@
     applyLanguage(LANG, { initial: true });
     loadLivePrices();
     loadLastCheck();
-    initSnow();
+    initNYFx();
+    initCountdown();
 
   }
 

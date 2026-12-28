@@ -10,6 +10,8 @@ window.TF_I18N.es = {
   counts: { seedTpm: "800 M", gemini: "40 M", rpm: "500 K", video: "3.000" },
   ph: { search: "Buscar modelos, p. ej. kimi, claude, deepseek" },
   ui: {
+    "🎆 2027 新年快乐 · 每日核价：官方报价单已按 16 家官网更新 · 新用户注册即赠 500 万 Token": "🎆 Feliz Año Nuevo 2027 · Revisión diaria: la tarifa oficial se actualiza con 16 webs · 5 M de tokens gratis al registrarte",
+    "🎆 2027 新年限定 · 全线模型低至 4.5 折": "🎆 Oferta de Año Nuevo 2027 · modelos seleccionados desde el 45 % del precio de lista",
     "官方报价单 · 每日 08:30 核价 · 最近核价": "Tarifa oficial · control diario 08:30 · última revisión",
     "官方报价单 · 每日 08:30 核价 · 价格更新于": "Tarifa oficial · revisión diaria 08:30 · precios actualizados ",
     "🎄 2026 圣诞季 · 每日核价：官方报价单已按 16 家官网更新 · 新用户注册即赠 500 万 Token": "🎄 Navidad 2026 · Revisión diaria: la tarifa oficial se actualiza con 16 webs · 5 M de tokens gratis al registrarte",

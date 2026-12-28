@@ -1019,3 +1019,43 @@ h1, h2, h3, h4 { margin: 0; line-height: 1.22; letter-spacing: -0.015em; font-we
     linear-gradient(150deg, rgba(233, 185, 73, 0.16), rgba(20, 120, 80, 0.12) 55%, rgba(255, 255, 255, 0.02));
   border-color: rgba(233, 185, 73, 0.42);
 }
+
+
+/* =========================================================
+   2027 New Year theme (overrides the 2026 Christmas layer)
+   ========================================================= */
+:root {
+  --ink-900: #04071a; --ink-850: #060b22; --ink-800: #080f2b; --ink-750: #0b1334; --ink-700: #101a42;
+}
+.glow-1 { background: radial-gradient(circle, rgba(255, 196, 84, 0.55), transparent 68%); }
+.glow-2 { background: radial-gradient(circle, rgba(139, 92, 246, 0.5), transparent 68%); }
+.glow-3 { background: radial-gradient(circle, rgba(239, 90, 76, 0.32), transparent 70%); }
+.topbar {
+  background: linear-gradient(90deg, rgba(233, 185, 73, 0.26), rgba(139, 92, 246, 0.24) 55%, rgba(229, 72, 77, 0.22));
+  border-image: linear-gradient(90deg, #e9b949, #f2684f, #8b5cf6, #e9b949) 1;
+}
+.topbar-in p { color: #fff3d6; }
+.footer { border-top-color: rgba(233, 185, 73, 0.3); }
+.footer::before { display: none; }
+.sec-kicker::before { content: "✦ "; }
+
+.santa-hat { display: none; }
+#snow { display: none; }
+#fx { position: fixed; inset: 0; pointer-events: none; z-index: 45; }
+
+.ny-badge {
+  position: absolute; right: -18px; top: -12px; padding: 1px 6px; border-radius: 6px;
+  font: 700 9.5px/1.5 var(--mono); letter-spacing: 0.02em; color: #1a1205;
+  background: linear-gradient(120deg, #ffe08a, #e9b949); transform: rotate(7deg);
+  box-shadow: 0 6px 14px -6px rgba(233, 185, 73, 0.9); pointer-events: none; z-index: 3;
+}
+.ny-count {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; color: #d9e2ff; font-variant-numeric: tabular-nums;
+  background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(139, 92, 246, 0.45);
+}
+.hero-bg::after {
+  content: "2027"; position: absolute; right: 1%; top: 3%;
+  font: 800 clamp(90px, 15vw, 220px)/1 var(--font); letter-spacing: -0.05em;
+  color: rgba(233, 185, 73, 0.07); pointer-events: none;
+}
