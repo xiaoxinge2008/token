@@ -8,7 +8,14 @@
      1. 模型数据（示例口径，实际以控制台报价为准）
      --------------------------------------------------------- */
   /* 报价单日期：每日按各厂商官网公示价核对后更新此日期 */
-  var PRICE_DATE = "2026-12-25";
+  /* 报价日期 = 当天（北京时间 UTC+8），每次加载实时计算 */
+  function todayBJ() {
+    var d = new Date(Date.now() + 8 * 3600 * 1000);
+    var m = String(d.getUTCMonth() + 1).padStart(2, "0");
+    var day = String(d.getUTCDate()).padStart(2, "0");
+    return d.getUTCFullYear() + "-" + m + "-" + day;
+  }
+  var PRICE_DATE = todayBJ();
 
   /* 各厂商官方价目页 */
   var PRICE_SRC = {
@@ -1011,7 +1018,6 @@
         if (j.rates && typeof j.rates[m.n] === "number") m.rate = j.rates[m.n];
       });
     });
-    if (j.checkedAt) PRICE_DATE = j.checkedAt;
     var f = j.official["deepseek-v4.1-flash"], pr = j.official["deepseek-v4.1-pro"];
     var rf = (j.rates || {})["deepseek-v4.1-flash"] || 1, rp = (j.rates || {})["deepseek-v4.1-pro"] || 1;
     if (f && pr) {
